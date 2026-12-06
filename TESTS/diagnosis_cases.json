@@ -1,0 +1,363 @@
+[
+ {
+  "name": "offline, nothing reported",
+  "status": "offline",
+  "tele": null,
+  "expect": {
+   "kind": "availability",
+   "category": "unknown",
+   "status": "unknown"
+  }
+ },
+ {
+  "name": "offline, everything normal",
+  "status": "offline",
+  "tele": {
+   "hb": {
+    "state": "alive",
+    "resets": 0
+   },
+   "volt": 3.3,
+   "link": {
+    "gateway": "up",
+    "mqtt": "connected",
+    "rssi": -58
+   },
+   "selftest": {
+    "result": "pass",
+    "code": null
+   },
+   "env": {
+    "temp_c": 41,
+    "limit_c": 70
+   },
+   "logs": []
+  },
+  "expect": {
+   "kind": "availability",
+   "category": "unknown",
+   "status": "unknown"
+  }
+ },
+ {
+  "name": "power: voltage + brown-out",
+  "status": "offline",
+  "tele": {
+   "hb": {
+    "state": "lost",
+    "resets": 0
+   },
+   "volt": 2.4,
+   "logs": [
+    "BROWNOUT"
+   ]
+  },
+  "expect": {
+   "kind": "availability",
+   "category": "power",
+   "status": "confirmed"
+  }
+ },
+ {
+  "name": "power: voltage only",
+  "status": "offline",
+  "tele": {
+   "volt": 2.4
+  },
+  "expect": {
+   "kind": "availability",
+   "category": "power",
+   "status": "suspected"
+  }
+ },
+ {
+  "name": "power vs network conflict",
+  "status": "offline",
+  "tele": {
+   "volt": 2.4,
+   "link": {
+    "gateway": "down"
+   }
+  },
+  "expect": {
+   "kind": "availability",
+   "category": "unknown",
+   "status": "unknown"
+  }
+ },
+ {
+  "name": "network: gateway + mqtt",
+  "status": "offline",
+  "tele": {
+   "hb": {
+    "state": "lost",
+    "resets": 0
+   },
+   "volt": 3.3,
+   "link": {
+    "gateway": "down",
+    "mqtt": "disconnected",
+    "rssi": -92
+   }
+  },
+  "expect": {
+   "kind": "availability",
+   "category": "network",
+   "status": "confirmed"
+  }
+ },
+ {
+  "name": "network: weak signal only",
+  "status": "offline",
+  "tele": {
+   "link": {
+    "rssi": -92
+   }
+  },
+  "expect": {
+   "kind": "availability",
+   "category": "network",
+   "status": "suspected"
+  }
+ },
+ {
+  "name": "hardware: self-test + bus error",
+  "status": "offline",
+  "tele": {
+   "hb": {
+    "state": "alive",
+    "resets": 0
+   },
+   "volt": 3.3,
+   "link": {
+    "gateway": "up",
+    "mqtt": "connected",
+    "rssi": -58
+   },
+   "selftest": {
+    "result": "fail",
+    "code": "X"
+   },
+   "env": {
+    "temp_c": 41,
+    "limit_c": 70
+   },
+   "logs": [
+    "I2C_NACK"
+   ]
+  },
+  "expect": {
+   "kind": "availability",
+   "category": "hardware",
+   "status": "confirmed"
+  }
+ },
+ {
+  "name": "hardware: self-test only",
+  "status": "offline",
+  "tele": {
+   "selftest": {
+    "result": "fail",
+    "code": "X"
+   }
+  },
+  "expect": {
+   "kind": "availability",
+   "category": "hardware",
+   "status": "suspected"
+  }
+ },
+ {
+  "name": "firmware: reboot loop + watchdog",
+  "status": "offline",
+  "tele": {
+   "hb": {
+    "state": "alive",
+    "resets": 5
+   },
+   "volt": 3.3,
+   "link": {
+    "gateway": "up",
+    "mqtt": "connected",
+    "rssi": -58
+   },
+   "selftest": {
+    "result": "pass",
+    "code": null
+   },
+   "env": {
+    "temp_c": 41,
+    "limit_c": 70
+   },
+   "logs": [
+    "WDT_RESET"
+   ]
+  },
+  "expect": {
+   "kind": "availability",
+   "category": "firmware",
+   "status": "confirmed"
+  }
+ },
+ {
+  "name": "firmware: log only",
+  "status": "offline",
+  "tele": {
+   "logs": [
+    "WDT_RESET"
+   ]
+  },
+  "expect": {
+   "kind": "availability",
+   "category": "firmware",
+   "status": "suspected"
+  }
+ },
+ {
+  "name": "alive but silent, hw vs fw tie",
+  "status": "offline",
+  "tele": {
+   "hb": {
+    "state": "alive",
+    "resets": null
+   },
+   "volt": 3.3
+  },
+  "expect": {
+   "kind": "availability",
+   "category": "unknown",
+   "status": "unknown"
+  }
+ },
+ {
+  "name": "stuck, no telemetry",
+  "status": "stuck",
+  "tele": null,
+  "expect": {
+   "kind": "data_quality",
+   "category": "data_quality",
+   "status": "confirmed"
+  }
+ },
+ {
+  "name": "impossible, normal telemetry",
+  "status": "impossible",
+  "tele": {
+   "hb": {
+    "state": "alive",
+    "resets": 0
+   },
+   "volt": 3.3,
+   "link": {
+    "gateway": "up",
+    "mqtt": "connected",
+    "rssi": -58
+   },
+   "selftest": {
+    "result": "pass",
+    "code": null
+   },
+   "env": {
+    "temp_c": 41,
+    "limit_c": 70
+   },
+   "logs": []
+  },
+  "expect": {
+   "kind": "data_quality",
+   "category": "data_quality",
+   "status": "confirmed"
+  }
+ },
+ {
+  "name": "noisy + enclosure over rating + log",
+  "status": "degraded",
+  "tele": {
+   "hb": {
+    "state": "alive",
+    "resets": 0
+   },
+   "volt": 3.3,
+   "link": {
+    "gateway": "up",
+    "mqtt": "connected",
+    "rssi": -58
+   },
+   "selftest": {
+    "result": "pass",
+    "code": null
+   },
+   "env": {
+    "temp_c": 80,
+    "limit_c": 70
+   },
+   "logs": [
+    "TEMP_WARN"
+   ]
+  },
+  "expect": {
+   "kind": "data_quality",
+   "category": "environmental",
+   "status": "confirmed"
+  }
+ },
+ {
+  "name": "noisy + enclosure over rating only",
+  "status": "degraded",
+  "tele": {
+   "env": {
+    "temp_c": 80,
+    "limit_c": 70
+   }
+  },
+  "expect": {
+   "kind": "data_quality",
+   "category": "data_quality",
+   "status": "confirmed"
+  }
+ },
+ {
+  "name": "healthy, voltage sagging",
+  "status": "healthy",
+  "tele": {
+   "volt": 2.9
+  },
+  "expect": {
+   "kind": "precursor",
+   "category": "power",
+   "status": "suspected"
+  }
+ },
+ {
+  "name": "healthy, normal",
+  "status": "healthy",
+  "tele": {
+   "hb": {
+    "state": "alive",
+    "resets": 0
+   },
+   "volt": 3.3,
+   "link": {
+    "gateway": "up",
+    "mqtt": "connected",
+    "rssi": -58
+   },
+   "selftest": {
+    "result": "pass",
+    "code": null
+   },
+   "env": {
+    "temp_c": 41,
+    "limit_c": 70
+   },
+   "logs": []
+  },
+  "expect": null
+ },
+ {
+  "name": "healthy, nothing reported",
+  "status": "healthy",
+  "tele": null,
+  "expect": null
+ }
+]
