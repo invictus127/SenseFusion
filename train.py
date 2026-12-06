@@ -16,7 +16,7 @@ y = torch.tensor(y)
 
 for k in range(a.ensemble):
     torch.manual_seed(k)
-    net = SenseFusionNet()
+    net = SenseFusionNet(len(NORM_MU), 4)
     opt = torch.optim.Adam(net.parameters(), 2e-3)
     for ep in range(a.epochs):
         perm, tot = torch.randperm(len(X)), 0.0
@@ -25,8 +25,8 @@ for k in range(a.ensemble):
             xb, yb = X[idx], y[idx]
             mask = torch.rand_like(xb) > .35                      # random modality dropout
             empty = ~mask.any(1)
-            mask[empty, torch.randint(0, 4, (int(empty.sum()),))] = True  # keep >=1 sensor
+            mask[empty, torch.randint(0, xb.shape[1], (int(empty.sum()),))] = True  # keep >=1 sensor
             loss = loss_fn(net(xb, mask), xb, mask, yb)
             opt.zero_grad(); loss.backward(); opt.step(); tot += loss.item()
         print(f"model {k} epoch {ep + 1}/{a.epochs} loss {tot / (len(X) / 256):.3f}")
-    torch.save(net.state_dict(), f"checkpoints/model_{k}.pt")
+    torch.save({"cfg": (len(NORM_MU), 4), "sd": net.state_dict()}, f"checkpoints/model_{k}.pt")
