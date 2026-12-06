@@ -1,0 +1,793 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>SenseFusion</title><link rel="icon" type="image/png" href="assets/sensefusion-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#fbf3ea;--card:#fffdf9;--lav:#8e79ee;--c0:#e2703a;--c1:#1f9d6b;--c2:#cf9b0a;--c3:#0e9fb5;--c4:#2563eb;--ink:#1b2438;--mut:#6b7385;--line:#f0e3d4;--obs:#2563eb;--inf:#7c5ce0;--ok:#1f9d6b;--bad:#d9483b;--warn:#b8740d;--bb:#fde9e5;--ib:#ece7fb;--ob:#dff3e8;--wb:#fcefd5;--side:#fdf7ef;--act:#f6e6d1;--sh:0 1px 2px rgba(120,90,50,.05),0 12px 28px -12px rgba(120,90,50,.14);--offl:#f3c3b9;--wave:#dcc6a6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1613;--card:#231e1a;--ink:#f3ece4;--mut:#a79d92;--line:#3a322b;--obs:#6ea1ff;--inf:#a78bfa;--ok:#4ade80;--bad:#fb7a6c;--warn:#f0b35a;--bb:#3a2220;--ib:#2b2546;--ob:#1d3a2b;--wb:#3a2d17;--side:#1e1915;--act:#332a22;--sh:0 1px 2px rgba(0,0,0,.3);--offl:#6b332d;--wave:#4a3d30;--lav:#b9a7ff;--c0:#f58a52;--c1:#4ade80;--c2:#e6b422;--c3:#38c7dd;--c4:#6ea1ff}}
+:root[data-theme="dark"]{--bg:#1a1613;--card:#231e1a;--ink:#f3ece4;--mut:#a79d92;--line:#3a322b;--obs:#6ea1ff;--inf:#a78bfa;--ok:#4ade80;--bad:#fb7a6c;--warn:#f0b35a;--bb:#3a2220;--ib:#2b2546;--ob:#1d3a2b;--wb:#3a2d17;--side:#1e1915;--act:#332a22;--sh:0 1px 2px rgba(0,0,0,.3);--offl:#6b332d;--wave:#4a3d30;--lav:#b9a7ff;--c0:#f58a52;--c1:#4ade80;--c2:#e6b422;--c3:#38c7dd;--c4:#6ea1ff}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh;position:relative;z-index:1}
+aside{padding:22px 18px 18px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--side) 90%,transparent);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+main{padding:22px 32px 44px;max-width:1400px;width:100%}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:-.02em}.logo .i{width:34px;height:34px;stroke-width:1.6}
+.mut,aside p{color:var(--mut)}aside p{margin:6px 0 30px;font-size:13px;line-height:1.45}
+nav button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:none;padding:12px 16px;border-radius:14px;margin-bottom:6px;font-size:14px;font-weight:500;color:var(--mut)}nav button .i{width:21px;height:21px}nav button.act{background:var(--act);color:var(--ink);font-weight:600}nav button:hover:not(.act){background:color-mix(in srgb,var(--act) 55%,transparent)}
+.pw{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--act);font-size:12px;color:var(--mut);line-height:1.3}.pw .i{color:#e8a23a;fill:#e8a23a;width:22px;height:22px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-size:13px;font-weight:500}.live{display:flex;align-items:center;gap:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.bw{position:relative}.bpop{position:absolute;top:calc(100% + 8px);right:0;z-index:50;min-width:190px;max-width:260px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);font-size:13px;color:var(--ink)}.bpop[hidden]{display:none}.bpop h6{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}.bpop ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}.bpop li{display:flex;align-items:center;gap:8px}.bpop li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--bad)}.bpop .ok{color:var(--mut)}
+.who{display:flex;align-items:center;gap:14px}.who .bl{position:relative;border:0;background:none;padding:6px;color:var(--ink);border-radius:50%}.who .bl.al::after{content:"";position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--bad);border:2px solid var(--bg)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--act);display:grid;place-items:center;font-weight:600;font-size:16px}
+h1{font-size:38px;line-height:1.15;margin:0;letter-spacing:-.025em;font-weight:700}h3{margin:0;font-size:16px;font-weight:600}header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:24px}header p{margin:6px 0 0;font-size:18px;color:var(--mut);max-width:70ch}
+.acts{display:flex;gap:8px}.note{margin:18px 2px 0;font-size:12px;color:var(--mut)}
+.card{background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:var(--sh)}.card.off{background:var(--bb);border-color:var(--offl)}
+.g5,.r2,.r4{display:grid;gap:16px;margin-bottom:16px}.g5 .card,.r2 .card,.r4 .card{margin:0}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}.r2{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.r4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ct{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}.card>h3{margin-bottom:10px}.ct h3{flex:1}.ct .i{width:22px;height:22px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.chip,.tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}.chip.ok,.tag.ok{background:var(--ob);color:var(--ok)}.chip.bad,.tag.bad{background:var(--bb);color:var(--bad)}.chip.inf,.tag.inf{background:var(--ib);color:var(--inf)}.chip.warn,.tag.warn{background:var(--wb);color:var(--warn)}
+svg.ch{width:100%;height:56px;display:block;overflow:hidden}#big{height:240px}#lc{height:260px}#hs{height:56px}
+.ch path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}.ch .obs{stroke:var(--sc,var(--c4));transition:opacity .5s linear}.ch .inf{stroke:var(--lav);stroke-dasharray:5 4}.ch .gh{stroke:var(--sc,var(--c4));stroke-dasharray:1.5 4;stroke-width:1.5;opacity:.5}.ch .tru{stroke:var(--mut);stroke-dasharray:1.5 3;stroke-width:1.2}.ch .band{fill:var(--lav);fill-opacity:.17;stroke:none}.ch .mkl{stroke:var(--mut);stroke-width:1;stroke-dasharray:3 3}.ch .gl{stroke:var(--line);stroke-width:1}.ch .gt{fill:var(--mut);font-size:11px;font-family:inherit}.ch .tb{fill:var(--card);stroke:var(--line)}.ch .tx{fill:var(--ink);font-size:11px;font-weight:600;font-family:inherit}.ch .pt{stroke:var(--card);stroke-width:2}
+@keyframes fi{from{opacity:0}to{opacity:1}}.ch.fi{animation:fi .45s ease-out}@media(prefers-reduced-motion:reduce){.ch.fi{animation:none}.ch .obs{transition:none}}
+.sc .hd{gap:7px;justify-content:flex-start;flex-wrap:nowrap;margin-bottom:12px}.sc .hd b{font-weight:600;font-size:13.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sc .chip{font-size:11px;padding:2px 7px}.sc .ib{width:30px;height:30px}.sc .ib .i{width:16px;height:16px}.sc{padding:16px}
+.ib{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);flex:none}.ib .i{width:18px;height:18px}
+.rf{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px}.rf small{display:block;color:var(--mut);font-size:13px}.rf b{font-size:22px;line-height:1.2}
+.dl{font-size:12px;font-weight:600;padding-bottom:4px}.dl.up{color:var(--ok)}.dl.dn{color:var(--bad)}.seen{font-size:12px;color:var(--mut);margin-top:4px}.seen:empty{display:none}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;font-size:12px;color:var(--mut);list-style:none;border-radius:6px}summary::-webkit-details-marker{display:none}summary::after{content:" +"}details[open] summary::after{content:" \2212"}summary:focus-visible{outline:2px solid var(--inf);outline-offset:2px}
+.fb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.fb button{font-size:12px;padding:4px 10px}
+.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:13px;color:var(--mut)}.val{margin-top:8px;min-height:21px;font-size:13px;color:var(--mut)}.val b{font-size:15px;color:var(--ink)}
+.why{font-size:12px;color:var(--mut);margin-top:6px}.why:empty{display:none}
+button,select{font:inherit;font-size:13px;font-weight:500;padding:7px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid var(--inf);outline-offset:2px}
+button.on{background:var(--bad);color:#fff;border-color:var(--bad)}button.go,button.sel{background:var(--inf);color:#fff;border-color:var(--inf)}.chips{margin:0 0 10px;gap:8px}.chips button{border-radius:99px;padding:5px 14px;font-size:12px}
+.lg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}.ld{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:8px}.ld.inf{background:var(--lav)}
+.rmsg{display:flex;gap:14px;align-items:center;background:var(--ib);border-radius:16px;padding:14px;margin-bottom:14px}.rmsg p{margin:0;font-weight:500;line-height:1.45}
+.bub{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--inf) 14%,var(--card));color:var(--inf);flex:none}.bub.s{width:34px;height:34px}
+.alr{display:flex;flex-direction:column;gap:6px;margin:-4px 0 12px}.alr .al{display:flex;gap:8px;align-items:flex-start;font-size:13px}.alr .al small{display:block;color:var(--mut);font-size:12px;line-height:1.35}.alr .tag{flex:none;margin-top:1px}
+.rlb{font-size:13px;font-weight:600;margin-bottom:8px}.ract{display:flex;gap:12px;align-items:center;margin-bottom:14px}.ract b{display:block;font-weight:500}.ract small,.rft small{display:block;color:var(--mut);font-size:12px;line-height:1.35}
+.rft{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}.rft>div{display:flex;align-items:center;gap:8px}.rft b{font-size:15px}.rft .i{color:var(--ok);width:24px;height:24px}
+.hrow{display:flex;flex-direction:column;align-items:center;gap:6px}.hrow svg.ch{align-self:stretch}.hring{width:128px;height:128px;flex:none}.hring circle{fill:none;stroke-width:11;stroke-linecap:round}.hring .trk{stroke:var(--line)}.hring.ok{--g1:#1f9d6b;--g2:#86dcae}.hring.warn{--g1:#d99a1f;--g2:#f3d27a}.hring.bad{--g1:#d9483b;--g2:#f3a49b}.hring text{fill:var(--ink);font:700 28px "Plus Jakarta Sans",system-ui,sans-serif}
+.hdl{text-align:center;font-size:12px;font-weight:600;color:var(--ok);min-height:18px}.hdl.dn{color:var(--bad)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.mini div{background:var(--bg);border-radius:12px;padding:8px 12px}.mini small{display:block;color:var(--mut);font-size:12px}.mini b{font-size:18px}
+.bel{display:grid;grid-template-columns:86px 1fr 34px;gap:8px;align-items:center;font-size:13px;margin:6px 0}.bar{height:8px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--inf);border-radius:5px}.cl{display:flex;justify-content:space-between;margin-top:12px;font-size:13px}.cl b{font-size:15px}.bar.big{margin-top:6px}
+ul{list-style:none;margin:0;padding:0;font-size:13px}li{padding:4px 0;border-bottom:1px solid var(--line)}li small{color:var(--mut);margin-right:8px}
+.ins li{display:flex;gap:10px;align-items:flex-start;border:0;padding:7px 0;font-size:13.5px}.ck{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--ok);flex:none;margin-top:1px}.ck.warn{background:var(--warn)}.ck .i{width:12px;height:12px;stroke-width:2.6}
+.tl{position:relative}.tl::before{content:"";position:absolute;left:4px;top:16px;bottom:16px;width:1.5px;background:var(--line)}.tl li{position:relative;display:grid;grid-template-columns:62px 1fr;gap:8px;padding:7px 0 7px 24px;border:0;font-size:13px;--c:var(--obs)}.tl li small{margin:0}.tl li::before{content:"";position:absolute;left:0;top:13px;width:10px;height:10px;border-radius:50%;background:var(--c)}.tl li.bad{--c:var(--bad)}.tl li.ok{--c:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}tr.best td{background:var(--ib);font-weight:600}
+.legend{font-size:12px;color:var(--mut)}textarea{width:100%;height:110px;font:12px monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+tr td.bw{background:var(--ib);font-weight:600}td small{color:var(--mut)}td.g{background:var(--ob);color:var(--ok);font-weight:600}.rec{border-left:4px solid var(--inf)}.rec.ok{border-color:var(--ok)}.rec.bad{border-color:var(--bad)}.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+td.pos{background:var(--ob);color:var(--ok);font-weight:600}td.neg{background:var(--bb);color:var(--bad);font-weight:600}tr.sub td{color:var(--mut)}tr.tot td{font-weight:700;border-top:2px solid var(--line)}.tw,#mlb .card,#mt{overflow-x:auto}
+@media(max-width:1280px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.r4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.r2{grid-template-columns:1fr}.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border:0;border-bottom:1px solid var(--line);padding:14px 12px}aside p,.pw{display:none}nav{display:flex;gap:4px;overflow-x:auto}nav button{width:auto;white-space:nowrap;margin:0;padding:9px 12px;gap:8px}main{padding:14px 12px 32px}h1{font-size:30px}header p{font-size:15px}.g5,.r4{grid-template-columns:1fr}}
+.wv{position:relative}.pzb{position:absolute;top:0;left:0;width:26px;height:26px;padding:0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--card) 85%,transparent);color:var(--mut);z-index:2}.pzb .i{width:14px;height:14px}.pzb[aria-pressed="true"],.pzt[aria-pressed="true"]{background:var(--inf);color:#fff;border-color:var(--inf)}.pzl{position:absolute;top:5px;left:32px;font-size:11px;font-weight:600;color:var(--inf);pointer-events:none}
+.ct .pzt{display:inline-flex;align-items:center;gap:6px;padding:5px 12px}.ct .pzt .i{width:15px;height:15px}
+.bubbles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bubbles span{position:absolute;top:100%;border-radius:50%;opacity:0;background:radial-gradient(circle at 30% 28%,color-mix(in srgb,#fff 38%,transparent),color-mix(in srgb,var(--lav) 34%,transparent) 38%,color-mix(in srgb,var(--lav) 10%,transparent) 68%,transparent 74%);border:1px solid color-mix(in srgb,var(--lav) 42%,transparent);box-shadow:inset 0 0 22px color-mix(in srgb,var(--lav) 24%,transparent),0 0 26px color-mix(in srgb,var(--lav) 12%,transparent);animation:bubrise linear infinite;will-change:transform,opacity}
+@keyframes bubrise{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:var(--o)}30%{transform:translate3d(var(--sx),-38vh,0)}60%{transform:translate3d(calc(var(--sx)*-.7),-80vh,0)}90%{opacity:var(--o)}100%{transform:translate3d(calc(var(--sx)*.5),-130vh,0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bubbles span{animation:none;top:var(--t);opacity:calc(var(--o)*.6)}}
+.brand{display:flex;align-items:center;gap:10px;flex:none}.brand img{width:36px;height:36px;object-fit:contain;display:block}.brand b{font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}.brand i{font-style:normal;font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--mut)}
+.top{gap:18px}.top .live{flex:1;min-width:0;flex-wrap:wrap;padding-left:20px;margin-left:2px;border-left:1px solid var(--line)}
+nav .insb{width:auto;display:inline-flex;padding:8px 14px 8px 12px;border-radius:99px;margin:0 0 20px;gap:8px;font-size:13px;font-weight:600;color:var(--inf);background:color-mix(in srgb,var(--inf) 14%,var(--card));border:1px solid color-mix(in srgb,var(--inf) 30%,transparent)}nav .insb .i{width:17px;height:17px}nav .insb:hover:not(.act){background:color-mix(in srgb,var(--inf) 22%,var(--card))}nav .insb.act{background:var(--inf);color:#fff;border-color:var(--inf)}
+.bdg{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--bad);color:#fff;font-size:11px;line-height:18px;text-align:center}.bdg[hidden]{display:none}
+.tag.unk{background:var(--line);color:var(--mut)}
+.dg{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--ib);font-size:12.5px}.dg[hidden],details.dd[hidden]{display:none}.dgh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dgh b{font-size:13px}.dgs{margin-top:4px;color:var(--mut);font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dgd p{margin:6px 0;font-size:12.5px}.dgd .dgk{color:var(--mut);font-size:12px}.dgl{margin:10px 0 3px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}.dgd ul,.dgd ol{margin:0;padding:0;font-size:12.5px}.dgd ol{padding-left:18px;list-style:decimal}.dgd ol li{border:0;padding:2px 0}.dgd .ev li{display:flex;gap:8px;align-items:flex-start;border:0;padding:3px 0}.dgd .ev .tag{flex:none;font-size:10.5px;padding:1px 8px}.dgd li{border:0}
+.rsn{font-size:12px;color:var(--mut);margin-top:2px}.rsn:empty{display:none}.rf b.sm{font-size:15px}.fct{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12.5px}.fct small{grid-column:1/-1;color:var(--mut);font-size:11.5px}.fct.no b{color:var(--mut)}.rfx p{margin:8px 0 0;font-size:11.5px;color:var(--mut)}
+.scn{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}.sbtn{text-align:left;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:14px;height:100%}.sbtn small{color:var(--mut);font-size:11.5px;line-height:1.35;font-weight:400}.sbtn.on{background:var(--inf);border-color:var(--inf);color:#fff}.sbtn.on small{color:#fff;opacity:.85}.sbtn:disabled{opacity:.5;cursor:not-allowed}
+.fdg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px}@media(max-width:980px){.fdg{grid-template-columns:1fr}}
+table.tt td{text-align:left;padding:5px 6px}table.tt td:first-child{color:var(--mut);width:42%}
+h2.sec{font-size:20px;margin:26px 0 12px;letter-spacing:-.01em}
+.lgd{font-size:12px;color:var(--mut);margin:0 0 12px}
+@media(max-width:760px){nav .insb{margin:0 6px 0 0;flex:none}.top{flex-wrap:wrap}.top .live{border-left:0;padding-left:0;order:3;flex-basis:100%}}
+.sensefusion-mark {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    display: block;
+}
+
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500l12 7.500-12 7.500z"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 13c2.2-7 4.2-7 6.2-.5s4 6.500 6 0 3-4.500 5.800-2"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.500 19a1.500 1.500 0 0 0 1.300 2.200h12.400a1.500 1.500 0 0 0 1.300-2.200L14 9V3"/><path d="M7.500 15h9"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.400-1.600 1-2.100A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.800V5a2 2 0 0 0-4 0v9.800a4 4 0 1 0 4 0z"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 6v8M12 18v.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol>
+</defs></svg>
+<div class="bubbles" id="bubbles" aria-hidden="true"></div>
+<div id="app"><aside><nav id="nav">
+    <button data-p="rec" class="insb" aria-label="Insights"><svg class="i"><use href="#i-spark"/></svg>Insights<span class="bdg" id="alb" hidden></span></button>
+    <button data-p="ov" class="act"><svg class="i"><use href="#i-home"/></svg>Dashboard</button>
+    <button data-p="lab"><svg class="i"><use href="#i-flask"/></svg>Failure Lab</button>
+    <button data-p="ml"><svg class="i"><use href="#i-chart"/></svg>Analytics</button>
+    <button data-p="rep"><svg class="i"><use href="#i-doc"/></svg>Reports</button>
+</nav>
+
+<div class="pw">
+    <svg class="i"><use href="#i-spark"/></svg>
+    <span>Powered by<br>SenseFusion AI</span>
+</div>
+</aside>
+
+<main>
+<div class="top">
+    <div class="brand"><img src="assets/sensefusion-mark.png" alt="" width="36" height="36"><span><b>Sense</b><i>Fusion</i></span></div>
+    <div class="live">
+        <i class="dot"></i>Live monitoring
+        <span class="mut">&bull;</span>
+        <span id="clk"></span>
+        <span class="mut">&bull;</span>
+        <span class="mut" id="src"></span>
+    </div>
+    <div class="who">
+        <div class="bw">
+            <button class="bl" id="bell" aria-label="Failing sensors" aria-haspopup="true" aria-expanded="false">
+                <svg class="i"><use href="#i-bell"/></svg>
+            </button>
+            <div class="bpop" id="bpop" role="status" hidden></div>
+        </div>
+        <span class="av" aria-hidden="true">R</span>
+    </div>
+</div>
+
+<section id="p-ov">
+    <header>
+        <div>
+            <h1>System Monitoring</h1>
+            <p>Adaptive intelligence. Even when sensors fail.</p>
+        </div>
+        <div class="acts">
+            <button class="go" id="demo">Run guided demo</button>
+            <button id="reset">Reset</button>
+        </div>
+    </header>
+
+    <div class="g5" id="cards"></div>
+
+    <div class="r2">
+        <div class="card">
+            <div class="ct">
+                <svg class="i"><use href="#i-chart"/></svg>
+                <h3>Sensor fusion analysis</h3>
+                <button class="pzt" id="pzbig" aria-pressed="false">
+                    <svg class="i" aria-hidden="true"><use href="#i-pause"/></svg>
+                    <span>Pause</span>
+                </button>
+                <span class="lg">
+                    <i class="ld" id="lgo"></i>Observed
+                    <i class="ld inf"></i>Inferred, 90% band
+                </span>
+            </div>
+            <div class="row chips" id="chips"></div>
+            <svg class="ch" id="big" role="img" aria-label="Sensor fusion chart"></svg>
+            <p id="why" class="mut" style="margin:8px 0 0;font-size:13px"></p>
+        </div>
+
+        <div class="card">
+            <div class="ct">
+                <svg class="i"><use href="#i-bulb"/></svg>
+                <h3>Recommendation Centre</h3>
+                <span class="tag inf">Model suggestion</span>
+            </div>
+            <div class="rmsg">
+                <span class="bub"><svg class="i"><use href="#i-bulb"/></svg></span>
+                <p id="rmsg"></p>
+            </div>
+            <div class="rlb">Active alerts</div>
+            <div class="alr" id="alr"></div>
+            <div class="rlb">Recommended action</div>
+            <div class="ract">
+                <span class="bub s"><svg class="i"><use href="#i-arrow"/></svg></span>
+                <div>
+                    <b id="ract"></b>
+                    <small id="rsub"></small>
+                </div>
+            </div>
+            <div class="rft">
+                <div>
+                    <svg class="i"><use href="#i-shield"/></svg>
+                    <span><small>Confidence</small><b id="rconf"></b></span>
+                </div>
+                <div><span><small>Offline</small><b id="roff"></b></span></div>
+                <div style="margin-left:auto">
+                    <span><small>Risk</small><span class="chip" id="rrisk"></span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="r4">
+        <div class="card">
+            <div class="ct"><h3>Overall system health</h3></div>
+            <div class="hrow">
+                <svg class="hring ok" id="hg" viewBox="0 0 120 120" role="img" aria-label="Overall system health">
+                    <g transform="rotate(126 60 60)">
+                        <circle class="trk" id="rt" cx="60" cy="60" r="52"/>
+                        <circle id="rp" cx="60" cy="60" r="52" stroke="url(#gr)"/>
+                    </g>
+                    <text x="60" y="69" text-anchor="middle" id="hv"></text>
+                </svg>
+                <svg class="ch" id="hs" aria-hidden="true"></svg>
+            </div>
+            <div class="hdl" id="hd"></div>
+            <div class="mini">
+                <div><small>Active sensors</small><b id="k1"></b></div>
+                <div><small>Missing</small><b id="k2"></b></div>
+                <div><small>Completeness</small><b id="k3"></b></div>
+                <div><small>Reconstructed</small><b id="k4"></b></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="ct">
+                <svg class="i"><use href="#i-layers"/></svg>
+                <h3>Reconstruction details</h3>
+            </div>
+            <div class="row" style="margin:0 0 6px">
+                Most likely state <span class="tag inf" id="vs"></span>
+            </div>
+            <div id="bel"></div>
+            <div class="cl"><span>Confidence</span><b id="conf"></b></div>
+            <div class="bar big"><i id="cbar"></i></div>
+            <div class="mut" id="mdl" style="font-size:12px;margin:6px 0"></div>
+            <div class="row" id="voi"></div>
+            <div class="row">Band check on restore: <b id="cov" style="color:var(--ink)">&ndash;</b></div>
+            <div class="row" style="margin-top:10px">Hidden true state (AI cannot see it)</div>
+            <div class="row" id="truth"></div>
+        </div>
+
+        <div class="card">
+            <div class="ct">
+                <svg class="i"><use href="#i-bulb"/></svg>
+                <h3>Key insights</h3>
+            </div>
+            <ul class="ins" id="ins"></ul>
+        </div>
+
+        <div class="card">
+            <div class="ct"><h3>Recent events</h3></div>
+            <ul class="tl" id="ev"></ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-bottom:8px">Evidence: what each sensor says about the machine state</h3>
+        <p id="evs"></p>
+        <div class="tw"><table id="evt"></table></div>
+        <div class="legend">
+            Bits of evidence: +1 doubles the odds for that state, &minus;1 halves them.
+            Each sensor's row is centred, so + pushes toward a state and &minus; pushes away.
+            Prior + sensor rows are the exact terms the fusion adds up, so the totals reproduce
+            the percentages above. The four states and their sensor patterns are simulation
+            assumptions, so this reasoning is illustrative.
+        </div>
+    </div>
+    <p class="note">Sensor ranges follow machine_monitor_synthetic.csv; coupling between sensors is simulated.</p>
+</section>
+
+<section id="p-lab" hidden>
+    <header>
+        <div>
+            <h1>Failure Lab</h1>
+            <p class="mut">Simulate each failure category on a live sensor and watch diagnosis, reliability, alerts and recommendations respond. Every scenario can be switched off again.</p>
+        </div>
+    </header>
+    <div class="card">
+        <div class="ct"><h3>Live failure scenarios</h3><span class="tag inf">Simulated</span></div>
+        <div class="ctl">
+            Sensor <select id="fs"></select>
+            Diagnostic telemetry
+            <select id="fc"><option value="full">Full (every channel)</option><option value="limited">Limited (one channel)</option><option value="none">None</option></select>
+            <button id="fclr">End scenario</button><button id="fall">End all</button>
+        </div>
+        <p class="mut" style="margin:10px 0 0;font-size:12.5px">Pick a failure. The system is never told which one is running: it sees only the readings and the telemetry that is reported, and diagnoses from that. With less telemetry the same failure is diagnosed as Suspected or Unknown, never guessed. Drift can only be caught where other sensors can contradict it.</p>
+        <div class="scn" id="scn"></div>
+    </div>
+    <div class="card">
+        <div class="ct"><h3 id="fdt">Diagnosis</h3><span class="chip" id="fdc"></span></div>
+        <div class="fdg"><div class="dgd" id="fd"></div><div id="ft"></div></div>
+    </div>
+    <h2 class="sec">Reconstruction benchmark</h2>
+    <div class="card ctl">
+        Sensor <select id="ls"></select>
+        Missing
+        <select id="lp">
+            <option value=".1">10%</option>
+            <option value=".3">30%</option>
+            <option value=".5">50%</option>
+        </select>
+        Pattern
+        <select id="lt">
+            <option value="rand">Random</option>
+            <option value="gap">Continuous gap</option>
+            <option value="burst">Intermittent bursts</option>
+        </select>
+        <button class="go" id="lrun">Run simulation</button>
+        <button id="lsw">Sweep 10/30/50%</button>
+    </div>
+    <div class="card">
+        <h3>Original vs reconstructed</h3>
+        <svg class="ch" id="lc" role="img" aria-label="Original versus reconstructed signal"></svg>
+        <div class="legend">Solid = observed · Dotted grey = hidden true values · Dashed + shaded = SenseFusion estimate with 90% band</div>
+        <p id="lx" class="mut"></p>
+    </div>
+    <div class="card">
+        <h3>Model comparison (hidden readings only)</h3>
+        <div id="mt"></div>
+    </div>
+    <div class="card">
+        <h3>RMSE vs missing % (single run each, so expect noise)</h3>
+        <div id="sw" class="mut">Press Sweep.</div>
+    </div>
+</section>
+
+<section id="p-ml" hidden>
+    <header>
+        <div>
+            <h1>Model Analytics</h1>
+            <p class="mut">Interpolation, KNN, Iterative imputer and Random Forest, benchmarked on your real datasets by hiding known readings and reconstructing them.</p>
+        </div>
+        <div>
+            <button id="mlA" class="sel">Machine data (9 sensors)</button>
+            <button id="mlB">Temperature series</button>
+        </div>
+    </header>
+    <div id="mlb"></div>
+</section>
+
+<section id="p-rec" hidden>
+    <header>
+        <div>
+            <h1>Insights</h1>
+            <p class="mut">Why sensors are failing, what the evidence says, what to do, and what is safe to trust right now.</p>
+        </div>
+    </header>
+    <div id="recs"></div>
+</section>
+
+<section id="p-rep" hidden>
+    <header>
+        <div>
+            <h1>Reports</h1>
+            <p class="mut">Export sensor data, reconstruction results and recommendation history.</p>
+        </div>
+    </header>
+
+    <div class="card">
+        <h3>Summary</h3>
+        <p id="sum"></p>
+    </div>
+
+    <div class="card">
+        <div class="ct">
+            <h3>Complete system history</h3>
+            <button class="go" id="downloadCsv">
+                <svg class="i"><use href="#i-doc"/></svg>
+                Download CSV
+            </button>
+        </div>
+        <p class="mut">
+            Includes sensor readings, reconstructed values, fault events and recommendation
+            history, including resolved recommendations.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Live readings (last 110 ticks)</h3>
+        <textarea id="c1" readonly></textarea>
+        <button id="b1">Copy</button>
+    </div>
+
+    <div class="card">
+        <h3>Last Failure Lab run</h3>
+        <textarea id="c2" readonly></textarea>
+        <button id="b2">Copy</button>
+    </div>
+</section>
+
+</main>
+</div>
+<script src="diagnosis.js"></script>
+<script>
+const ST=['Normal','Overload','Bearing wear','Cooling fault'],BASE=[.55,.2,.15,.1],LN=Math.log(4),R1=[1,1,1,1,1];
+const SN=[{n:'Temperature',u:'°C',m:[70,82,76,100],sd:5,lo:35,hi:115},{n:'Vibration',u:'mm/s',m:[50,55,63,51],sd:2.5,lo:35,hi:70},{n:'Power',u:'kW',m:[10,15,11,10.5],sd:1,lo:3,hi:19},{n:'Humidity',u:'%RH',m:[30,30,30,30],sd:5,lo:14,hi:47},{n:'Acoustic',u:'dB',m:[65,78,84,66],sd:3,lo:50,hi:95}];
+const $=id=>document.getElementById(id),rn=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*Math.random())},clip=(x,s)=>Math.min(s.hi,Math.max(s.lo,x)),ent=p=>-p.reduce((a,x)=>a+(x>0?x*Math.log(x):0),0),pickB=p=>{let r=Math.random(),k=0,c=p[0];while(r>c&&k<3)c+=p[++k];return k};
+let truth=0,belief=BASE.slice(),rel=R1.slice(),fail=[0,0,0,0,0],deg=[0,0,0,0,0],recov=[0,0,0,0,0],flag=[0,0,0,0,0],hist=SN.map(()=>[]),lastInf=[],VOI=[0,0,0,0,0],cov=[0,0],nMiss=0,nRec=0,nObs=0,ev=[],sel=0,page='ov',lab=null,timers=[],lastRec='',hh=[],lastSeen=[],tn=0,tickT=0,tdur=300,sig=[],fd=[1,1,1,1,1];const jn=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'',SC=['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--c4)'],SI=['thermo','pulse','bolt','drop','mic'],ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+const STUCK_N=10,NW=20,NL=60,NCAP=.3,ratio=r=>r>=1000?'more than 1000 to 1':r>=10?`about ${Math.round(r)} to 1`:`about ${r.toFixed(1)} to 1`;let stuckV=[null,null,null,null,null],glitch=[0,0,0,0,0],lastVal=[],H=SN.map(()=>({gap:0,run:0,bad:0,inv:0,last:null,res:[]})),quar=[0,0,0,0,0],stat=['healthy','healthy','healthy','healthy','healthy'],hmsg=['','','','',''],evd=null;
+/* Sensor signatures. Each reading = smoothed state mean + sd * e, where e keeps roughly unit variance so the Bayesian model still sees the noise it expects, but is autocorrelated and shaped per sensor. */
+const SGN=[{phi:.9,a:.9,spk:{p:.012,lo:1.8,hi:2.6,dec:.72,pos:1}},{phi:.35,a:.8,osc:.6,w:.85,spk:{p:.03,lo:2.2,hi:2.8,dec:0}},{phi:.8,a:.75},{phi:.95,a:.6,bump:1},{phi:.15,a:.8,osc:.55,w:1.9}];
+function mkSig(i){const P=SGN[i];let ar=rn(),m=null,th=Math.random()*6.283,fj=0,en=0,sp=0,bp=0,bt=0;
+ return(tgt,k=1)=>{m=m==null?tgt:m+(tgt-m)*.18;ar=P.phi*ar+Math.sqrt(1-P.phi*P.phi)*rn();let e=P.a*ar;
+  if(P.osc){fj=.9*fj+.1*rn();th+=P.w*(1+.3*fj);en=.9*en+.436*rn();e+=P.osc*1.414*Math.sin(th)*Math.max(.6,Math.min(1.4,1+.28*en))}
+  if(P.spk){if(Math.random()<P.spk.p)sp=(P.spk.lo+Math.random()*(P.spk.hi-P.spk.lo))*(P.spk.pos||Math.random()<.5?1:-1);e+=sp;sp*=P.spk.dec}
+  if(P.bump){if(Math.random()<.008)bt=(Math.random()<.5?-1:1)*(.6+Math.random()*.3);bp+=.07*(bt-bp);bt*=.985;e+=bp}
+  return m+SN[i].sd*(k>1?rn()*k:e)}}
+let scnS=[null,null,null,null,null],teleOn=[0,0,0,0,0],tel=[null,null,null,null,null],dgx=[null,null,null,null,null],rlx=[null,null,null,null,null],RL=[],outJ=[0,0,0,0,0],agr=[];const XC=[1,1,1,0,1];
+let pzS=[null,null,null,null,null],pzB=null,paused=false,srv=false,ws=null,nanF=[0,0,0,0,0],srvAl=null,srvGate=null,srvNN=undefined,unav=[0,0,0,0,0],meth=['','','','',''];
+const isNI=(i,q)=>srv?!!unav[i]:q.sd>.9*pred(BASE,i).sd;
+const log=t=>{ev.unshift([new Date().toLocaleTimeString([],{hour12:false}),t]);ev.length=Math.min(ev.length,30)};
+function post(ex,obs,prior,r=rel){let lp=prior.map(p=>Math.log(p+1e-9));SN.forEach((s,i)=>{if(i===ex||obs[i]==null)return;const sd=s.sd/Math.sqrt(Math.max(r[i],.05));lp=lp.map((v,k)=>v-.5*((obs[i]-s.m[k])/sd)**2-Math.log(sd))});const mx=Math.max(...lp),e=lp.map(v=>Math.exp(v-mx)),z=e.reduce((a,b)=>a+b);return e.map(v=>v/z)}
+function pred(p,i){const s=SN[i],mu=p.reduce((a,x,k)=>a+x*s.m[k],0),v=p.reduce((a,x,k)=>a+x*(s.sd**2+s.m[k]**2),0)-mu*mu;return{mu,sd:Math.sqrt(Math.max(v,.01))}}
+function voi(i){const s=SN[i];let e=0;for(let q=0;q<30;q++){const k=pickB(belief),x=s.m[k]+rn()*s.sd,w=belief.map((b,j)=>b*Math.exp(-.5*((x-s.m[j])/s.sd)**2)),z=w.reduce((a,b)=>a+b);e+=ent(w.map(v=>v/z))}return Math.max(0,ent(belief)-e/30)/LN}
+function init(){timers.forEach(clearTimeout);timers=[];paused=false;scnS=SN.map(()=>null);teleOn=[0,0,0,0,0];tel=SN.map(()=>null);dgx=SN.map(()=>null);rlx=SN.map(()=>null);RL=SN.map((q,i)=>new SFD.Reliability(!!XC[i]));outJ=[0,0,0,0,0];agr=[];nanF=[0,0,0,0,0];truth=0;belief=BASE.slice();rel=R1.slice();fail=[0,0,0,0,0];deg=[0,0,0,0,0];recov=[0,0,0,0,0];flag=[0,0,0,0,0];hist=SN.map(()=>[]);lastInf=[];VOI=[0,0,0,0,0];cov=[0,0];nMiss=nRec=nObs=0;ev=[];hh=[];lastSeen=[];tn=0;fd=[1,1,1,1,1];pzS=[null,null,null,null,null];pzB=null;sig=SN.map((q,i)=>mkSig(i));stuckV=[null,null,null,null,null];glitch=[0,0,0,0,0];lastVal=[];H=SN.map(()=>({gap:0,run:0,bad:0,inv:0,last:null,res:[]}));quar=[0,0,0,0,0];stat=['healthy','healthy','healthy','healthy','healthy'];hmsg=['','','','',''];evd=null;log('Monitoring started. All sensors observed.')}
+function hUpdate(i,x){const h=H[i];if(x!=null&&!Number.isFinite(x)){h.inv++;h.gap=0;h.run=0;h.bad=0;h.last=null;h.res=[];return}if(x==null){h.inv=0;h.gap++;h.run=0;h.bad=0;h.last=null;h.res=[];return}h.inv=0;h.gap=0;h.bad=(x<SN[i].lo||x>SN[i].hi)?h.bad+1:0;if(!h.bad){h.res.push(Math.min(...SN[i].m.map(m=>Math.abs(x-m)))**2/SN[i].sd**2);if(h.res.length>NW)h.res.shift()}h.run=x===h.last?h.run+1:1;h.last=x}
+function noisy(i){const r=H[i].res;return r.length==NW&&r.reduce((a,b)=>a+b,0)>NL}
+function hStat(i){const h=H[i];return h.gap?'offline':h.inv?'invalid':h.bad?'impossible':h.run>=STUCK_N?'stuck':rel[i]<.45||noisy(i)?'degraded':'healthy'}
+function hMsg(i){const h=H[i],s=SN[i],t=stat[i];return t=='invalid'?`Reported NaN or Infinity (${h.inv} in a row). Rejected and excluded from all calculations. Pattern consistent with a conversion or communication error: inspect it.`:t=='offline'?`No data for ${h.gap} reading${h.gap>1?'s':''}. Diagnosis below.`:t=='impossible'?`Reported ${h.last.toFixed(1)} ${s.u}, outside the physical range ${s.lo} to ${s.hi}. Pattern consistent with an error code: inspect it.`:t=='stuck'?`Same value ${h.last.toFixed(1)} ${s.u} for ${h.run} readings in a row. Pattern consistent with a frozen sensor: inspect it.`:t=='degraded'&&noisy(i)?`Readings scatter or sit far outside this sensor's normal spread. Pattern consistent with added noise or interference: inspect it. Other sensors cannot cross-check it, so this comes from its own history.`:t=='degraded'?`Trust ${Math.round(rel[i]*100)}%: it keeps disagreeing with the other sensors. Pattern consistent with drift or added noise: inspect or recalibrate.`:''}
+function tick(){if(paused||srv)return;const _t=performance.now();if(tickT)tdur=Math.min(600,Math.max(150,tdur*.85+(_t-tickT)*.15));tickT=_t;const fxs=SN.map((s,i)=>scnS[i]?(scnS[i].t++,SFD.step(scnS[i].cat,scnS[i].t,scnS[i].cov)):null),prior=belief.map((b,k)=>.92*b+.08*BASE[k]),raw=SN.map((s,i)=>{const f=fxs[i],x=clip(sig[i](s.m[truth],Math.max(deg[i]?4:1,f?f.noise:1))+(f?f.drift*s.sd:0),s);lastVal[i]=x;return fail[i]||(f&&f.offline)?null:nanF[i]?NaN:stuckV[i]!=null?stuckV[i]:glitch[i]?s.hi*1.3:x});tel=SN.map((s,i)=>fxs[i]?fxs[i].tele:(teleOn[i]?SFD.nominal():null));
+ raw.forEach((x,i)=>hUpdate(i,x));const wasQ=quar.slice();quar=SN.map((s,i)=>['offline','invalid','impossible','stuck'].includes(hStat(i))?1:0);
+ const obs=raw.map((x,i)=>quar[i]?null:x);
+ SN.forEach((s,i)=>{if(wasQ[i]&&!quar[i]){const l=lastInf[i];rel[i]=.2;recov[i]=1;if(outJ[i]>=15)RL[i].clear();if(l){const ok=Math.abs(obs[i]-l.mu)<=1.645*l.sd;cov[1]++;if(ok)cov[0]++;log(s.n+' is valid again. Estimate '+l.mu.toFixed(1)+' ± '+(1.645*l.sd).toFixed(1)+', real reading '+obs[i].toFixed(1)+': '+(ok?'inside':'outside')+' the band. Trust re-earned from 20%.')}else log(s.n+' is valid again.')}});
+ agr=[];obs.forEach((x,i)=>{if(x==null)return;const q=pred(post(i,obs,prior),i),z=Math.abs(x-q.mu)/Math.hypot(q.sd,SN[i].sd);agr[i]=z<1.6?1:Math.exp(1.6-z);rel[i]=.85*rel[i]+.15*agr[i];if(noisy(i))rel[i]=Math.min(rel[i],NCAP);if(recov[i]&&rel[i]>.75){recov[i]=0;log(SN[i].n+' trust restored.')}if(rel[i]<.45&&!flag[i]&&!recov[i]){flag[i]=1;log(SN[i].n+(noisy(i)?' looks degraded: its readings scatter far more than normal.':' looks degraded: it disagrees with the other sensors.'))}if(rel[i]>.7)flag[i]=0});
+ SN.forEach((s,i)=>{const p=stat[i];stat[i]=hStat(i);hmsg[i]=hMsg(i);if(stat[i]!=p&&(stat[i]=='stuck'||stat[i]=='impossible'||stat[i]=='invalid'))log(s.n+': '+hmsg[i]);outJ[i]=quar[i]?outJ[i]+1:0;mkDg(i)});
+ obs.forEach((x,i)=>{if(x!=null)lastSeen[i]=new Date().toLocaleTimeString([],{hour12:false})});belief=post(-1,obs,prior);evd=explainJS(obs,prior);
+ SN.forEach((s,i)=>{const p={o:obs[i],r:rel[i],rv:rlx[i]&&rlx[i].value,inf:null};if(obs[i]==null){p.inf=pred(belief,i);lastInf[i]=p.inf;nMiss++;nRec++;VOI[i]=.85*VOI[i]+.15*voi(i)}else{nObs++;VOI[i]=0}hist[i].push(p);if(hist[i].length>110)hist[i].shift()});tn++;render()}
+function toggleFail(i){if(srv)return send({fail:i});if(!fail[i]){fail[i]=1;recov[i]=0;log(SN[i].n+' went offline. Switching to inferred values.')}else{fail[i]=0}}
+function toggleDeg(i){if(srv)return send({deg:i});deg[i]=!deg[i];log(SN[i].n+(deg[i]?' now has heavy noise (system is not told).':' noise removed.'))}
+function toggleStuck(i){if(srv)return send({stuck:i});if(stuckV[i]==null){stuckV[i]=lastVal[i]??SN[i].m[truth];log(SN[i].n+' now repeats its last value (system is not told).')}else{stuckV[i]=null;log(SN[i].n+' unfrozen.')}}
+function toggleNaN(i){if(srv)return send({nan:i});nanF[i]=nanF[i]?0:1;log(SN[i].n+(nanF[i]?' now reports NaN (system is not told).':' NaN cleared.'))}
+function toggleGlitch(i){if(srv)return send({glitch:i});glitch[i]=!glitch[i];log(SN[i].n+(glitch[i]?' now reports an impossible value (system is not told).':' impossible value cleared.'))}
+function demo(){resetAll();const S=(t,f)=>timers.push(setTimeout(function g(){if(paused){timers.push(setTimeout(g,300));return}f()},t*1000)),T=(k,m)=>()=>{setTruth(k);log('True state → '+ST[k]+'. '+m)};S(2,()=>toggleFail(3));S(6,()=>toggleFail(1));S(10,T(1,''));S(16,()=>toggleFail(2));S(22,T(2,'Vibration and power separate it from Overload, so confidence should dip.'));S(30,()=>toggleFail(1));S(34,()=>toggleFail(2));S(38,()=>toggleFail(3))}
+const NS='http://www.w3.org/2000/svg',RM=matchMedia('(prefers-reduced-motion:reduce)').matches,live=new Set();let raf=0,uid=0;
+function mono(P){const n=P.length,f=v=>Math.round(v*10)/10;if(!n)return'';if(n==1)return`M${f(P[0][0])} ${f(P[0][1])}h.01`;const d=[],t=[];for(let i=0;i<n-1;i++)d[i]=(P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]||1);t[0]=d[0];t[n-1]=d[n-2];for(let i=1;i<n-1;i++)t[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
+ for(let i=0;i<n-1;i++){if(d[i]==0){t[i]=t[i+1]=0}else{const a=t[i]/d[i],b=t[i+1]/d[i],q=a*a+b*b;if(q>9){const k=3/Math.sqrt(q);t[i]=k*a*d[i];t[i+1]=k*b*d[i]}}}
+ let o=`M${f(P[0][0])} ${f(P[0][1])}`;for(let i=0;i<n-1;i++){const h=(P[i+1][0]-P[i][0])/3;o+=`C${f(P[i][0]+h)} ${f(P[i][1]+t[i]*h)} ${f(P[i+1][0]-h)} ${f(P[i+1][1]-t[i+1]*h)} ${f(P[i+1][0])} ${f(P[i+1][1])}`}return o}
+function runs(W,test){const R=[];let a=-1;for(let k=0;k<=W.length;k++){const on=k<W.length&&test(W[k]);if(on&&a<0)a=k;if(!on&&a>=0){R.push([a,k-1]);a=-1}}return R}
+function chart(sv){if(sv.__c)return sv.__c;const id='wv'+(++uid);sv.innerHTML=`<defs><clipPath id="${id}"><rect x="0" y="0" width="10" height="10"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".26"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><g class="gr"></g><g clip-path="url(#${id})"><g class="sg"><path class="area" style="fill:url(#${id}g);stroke:none"/><path class="band"/><path class="tru"/><g class="ghg"></g><g class="ig"></g><path class="obs"/><g class="mk"></g></g></g><g class="ov"></g>`;
+ const q=c=>sv.querySelector('.'+c);return sv.__c={sv,cp:sv.querySelector('clipPath rect'),gr:q('gr'),sg:q('sg'),area:q('area'),band:q('band'),tru:q('tru'),ghg:q('ghg'),ig:q('ig'),obs:q('obs'),mk:q('mk'),ov:q('ov'),dx:0,r:null,key:null}}
+function setOff(c,now){const k=Math.max(0,Math.min(1,(now-tickT)/tdur));c.sg.setAttribute('transform',`translate(${(c.dx*(1-k)).toFixed(2)} 0)`);return k<1}
+function frame(now){raf=0;if(document.hidden||page!='ov')return;let busy=0;live.forEach(c=>{if(c.sv.isConnected&&setOff(c,now))busy=1});if(busy)raf=requestAnimationFrame(frame)}
+function fzOff(c){return RM?0:c.dx*(1-Math.max(0,Math.min(1,(performance.now()-tickT)/tdur)))}
+function scr(c,dx,stat,frz){c.dx=dx;if(frz){live.delete(c);c.sg.setAttribute('transform',`translate(${(c.fz||0).toFixed(2)} 0)`);return}c.fz=0;if(stat||RM){live.delete(c);c.sg.removeAttribute('transform');return}live.add(c);setOff(c,performance.now());if(!raf&&!document.hidden&&page=='ov')raf=requestAnimationFrame(frame)}
+function drawS(sv,H,s,NM,o={}){const w=sv.clientWidth,h=sv.clientHeight;if(!w||!h||!H.length)return;const c=chart(sv);if(o.frozen){const fk=w+'x'+h+'|'+o.key+'|'+o.tn;if(c.fk===fk)return;c.fk=fk}else c.fk=null;sv.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const ax=o.axes,L=ax?40:0,R=ax?10:2,T=ax?10:6,Bt=ax?22:6,pw=w-L-R,ph=h-T-Bt,n=Math.min(H.length,NM),W=H.slice(-n),dx=pw/Math.max(1,NM-1),X=k=>L+pw-(n-1-k)*dx;
+ c.cp.setAttribute('x',L);c.cp.setAttribute('width',pw+R);c.cp.setAttribute('height',T+ph+3);
+ let mn=1e9,mx=-1e9;const cap=2.2*s.sd,ad=v=>{if(v<mn)mn=v;if(v>mx)mx=v};W.forEach(p=>{if(p.o!=null)ad(p.o);if(p.inf){const b=Math.min(1.645*p.inf.sd,cap);ad(p.inf.mu-b);ad(p.inf.mu+b)}if(p.tr!=null)ad(p.tr)});
+ const span=Math.max(mx-mn,(ax?7:5)*s.sd),mid=(mx+mn)/2,tlo=mid-span*.6,thi=mid+span*.6;if(!c.r||c.key!==o.key||o.static||o.frozen){c.r={lo:tlo,hi:thi};c.key=o.key}else{c.r.lo+=(tlo-c.r.lo)*.15;c.r.hi+=(thi-c.r.hi)*.15}
+ const lo=c.r.lo,hi=c.r.hi,Y=v=>T+ph-(v-lo)/(hi-lo)*ph,ph9=(k,P)=>o.static?0:((((o.tn||0)-(n-1)+k)*dx)%P).toFixed(1);
+ let dO='';runs(W,p=>p.o!=null).forEach(([a,b])=>{dO+=mono(W.slice(a,b+1).map((p,j)=>[X(a+j),Y(p.o)]))});
+ let gI='',dB='',gG='',dT='';
+ runs(W,p=>p.inf).forEach(([a,b])=>{const A=[];if(a>0&&W[a-1].o!=null)A.push({k:a-1,mu:W[a-1].o,sd:0});for(let k=a;k<=b;k++)A.push({k,mu:W[k].inf.mu,sd:W[k].inf.sd});if(b<n-1&&W[b+1].o!=null)A.push({k:b+1,mu:W[b+1].o,sd:0});
+  const m=A.map(q=>[X(q.k),Y(q.mu)]),up=A.map(q=>[X(q.k),Y(q.mu+1.645*q.sd)]),dn=A.map(q=>[X(q.k),Y(q.mu-1.645*q.sd)]).reverse();dB+=mono(up)+mono(dn).replace(/^M/,'L')+'Z';gI+=`<path class="inf" d="${mono(m)}" style="stroke-dashoffset:${ph9(A[0].k,9)}"/>`});
+ runs(W,p=>p.o==null&&p.tr==null).forEach(([a,b])=>{if(a<1||W[a-1].o==null)return;const l=W[a-1].o,sl=a>=2&&W[a-2].o!=null?Math.max(-.5*s.sd,Math.min(.5*s.sd,l-W[a-2].o)):0;let v=l,q=1;const G=[[X(a-1),Y(l)]];for(let k=a;k<=b;k++){q*=.6;v+=sl*q;G.push([X(k),Y(v)])}gG+=`<path class="gh" d="${mono(G)}" style="stroke-dashoffset:${ph9(a-1,5.5)}"/>`});
+ runs(W,p=>p.tr!=null).forEach(([a,b])=>{const A=[];if(a>0&&W[a-1].o!=null)A.push([X(a-1),Y(W[a-1].o)]);for(let k=a;k<=b;k++)A.push([X(k),Y(W[k].tr)]);if(b<n-1&&W[b+1].o!=null)A.push([X(b+1),Y(W[b+1].o)]);dT+=mono(A)});
+ c.obs.setAttribute('d',dO);c.obs.style.opacity=o.fade==null?1:o.fade;sv.style.setProperty('--sc',o.col||'var(--c4)');c.band.setAttribute('d',dB);c.ig.innerHTML=gI;c.ghg.innerHTML=gG;c.tru.setAttribute('d',dT);
+ let g='';if(ax){const st0=(hi-lo)/3,p10=Math.pow(10,Math.floor(Math.log10(st0))),st=[1,2,2.5,5,10].find(m=>m*p10>=st0)*p10;for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){const y=Y(v);g+=`<line class="gl" x1="${L}" x2="${w-R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text class="gt" x="${L-8}" y="${(y+3.5).toFixed(1)}" text-anchor="end">${+v.toFixed(2)}</text>`}
+  (o.xl||[]).forEach((t,k,a)=>{g+=`<text class="gt" x="${(L+pw*k/(a.length-1)).toFixed(1)}" y="${h-6}" text-anchor="${k==0?'start':k==a.length-1?'end':'middle'}">${t}</text>`})}c.gr.innerHTML=g;
+ let mk='',ov='';if(o.tip&&n){const p=W[n-1],v=p.inf?p.inf.mu:p.o;if(v!=null){const px=X(n-1),py=Y(v),t=o.tip;mk=`<line class="mkl" x1="${px}" x2="${px}" y1="${py}" y2="${T+ph}"/><circle class="pt" cx="${px}" cy="${py}" r="5" style="fill:${p.inf?'var(--lav)':o.col}"/>`;
+  const bw=Math.max(...t.map(x=>x.length))*6.1+20,bh=t.length*16+12,bx=Math.max(L+2,px-bw-12),by=Math.max(2,Math.min(py-bh-12,T+ph-bh-4));ov=`<rect class="tb" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="8"/>`+t.map((x,k)=>`<text class="tx" x="${bx+10}" y="${by+19+k*16}">${x}</text>`).join('')}}c.mk.innerHTML=mk;c.ov.innerHTML=ov;scr(c,dx,o.static,o.frozen)}
+function drawA(sv,a){const w=sv.clientWidth,h=sv.clientHeight;if(!w||a.length<2)return;const c=chart(sv);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);c.cp.setAttribute('width',w+2);c.cp.setAttribute('height',h);
+ const dx=w/109,n=a.length,lo=Math.max(0,Math.min(...a)-8),X=k=>w-(n-1-k)*dx,Y=v=>h-4-(v-lo)/(100-lo)*(h-10),d=mono(a.map((v,k)=>[X(k),Y(v)]));sv.style.color='var(--ok)';sv.style.setProperty('--sc','var(--ok)');c.area.setAttribute('d',d+`L${X(n-1)} ${h}L${X(0)} ${h}Z`);c.obs.setAttribute('d',d);scr(c,dx,0)}
+function fx(){const v=$('big');v.classList.remove('fi');void v.offsetWidth;v.classList.add('fi')}
+function explainJS(obs,prior){const used=SN.map((s,i)=>i).filter(i=>obs[i]!=null),cen=v=>{const a=v.reduce((x,y)=>x+y)/v.length;return v.map(x=>(x-a)/Math.LN2)},L={};
+ used.forEach(i=>{const sd=SN[i].sd/Math.sqrt(Math.max(rel[i],.05));L[i]=SN[i].m.map(m=>-.5*((obs[i]-m)/sd)**2)});
+ const pb=cen(prior.map(p=>Math.log(p+1e-9))),rows=used.map(i=>({i,v:obs[i],tr:rel[i],bits:cen(L[i])})),tot=pb.map((v,k)=>v+rows.reduce((a,r)=>a+r.bits[k],0)),mx=Math.max(...tot),e=tot.map(v=>Math.exp((v-mx)*Math.LN2)),z=e.reduce((a,b)=>a+b),pp=e.map(v=>v/z),ord=[0,1,2,3].sort((a,b)=>pp[b]-pp[a]),t=ord[0],u=ord[1],
+ sep=used.map(i=>[L[i][t]-L[i][u],i]).sort((a,b)=>b[0]-a[0]),txt=[];
+ if(sep.length&&sep[0][0]>Math.LN2){const[d,i]=sep[0];txt.push(`${SN[i].n} ${obs[i].toFixed(1)} ${SN[i].u} favours ${ST[t]} over ${ST[u]} by ${ratio(Math.exp(d))}.`)}
+ else if(sep.length&&sep[sep.length-1][0]<-Math.LN2){const[d,i]=sep[sep.length-1];txt.push(`${SN[i].n} ${obs[i].toFixed(1)} ${SN[i].u} actually leans toward ${ST[u]} over ${ST[t]} by ${ratio(Math.exp(-d))}.`)}
+ else txt.push(`No observed sensor separates ${ST[t]} from ${ST[u]}; the lead comes from the prior.`);
+ const ms=SN.map((s,i)=>[Math.abs(s.m[t]-s.m[u])/s.sd,i]).filter(x=>obs[x[1]]==null&&x[0]>=1.5).sort((a,b)=>b[0]-a[0]);
+ if(ms.length&&pp[u]>.03)txt.push(`${SN[ms[0][1]].n} is missing, so the remaining doubt is ${ST[t]} versus ${ST[u]}.`);
+ return{pb,rows,tot,pp,txt:txt.join(' '),used}}
+function rEv(){if(!evd)return;const e=evd,f=v=>(v>0?'+':'')+v.toFixed(1),c=v=>v>.5?'pos':v<-.5?'neg':'';
+ let h=`<tr><th>Source</th>${ST.map(n=>`<th>${n}</th>`).join('')}</tr><tr class="sub"><td>Prior (history)</td>${e.pb.map(v=>`<td class="${c(v)}">${f(v)}</td>`).join('')}</tr>`;
+ SN.forEach((s,i)=>{const r=e.rows.find(x=>x.i==i);h+=r?`<tr><td>${s.n} ${r.v.toFixed(1)} ${s.u} <small>trust ${Math.round(r.tr*100)}%</small></td>${r.bits.map(v=>`<td class="${c(v)}">${f(v)}</td>`).join('')}</tr>`:`<tr class="sub"><td>${s.n} <small>missing</small></td><td colspan="4" style="text-align:center">no evidence</td></tr>`});
+ h+=`<tr class="tot"><td>Total (bits)</td>${e.tot.map(v=>`<td>${f(v)}</td>`).join('')}</tr><tr class="tot"><td>Bayes belief</td>${e.pp.map(v=>`<td>${Math.round(v*100)}%</td>`).join('')}</tr>`;$('evs').textContent=e.txt;$('evt').innerHTML=h}
+function pzUI(b,on,name,txt){b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Resume ':'Pause ')+name);b.title=(on?'Resume ':'Pause ')+name;b.querySelector('use').setAttribute('href',on?'#i-play':'#i-pause');if(txt)txt.textContent=on?'Resume':'Pause'}
+function setPause(on,fromSrv){if(on===paused)return;paused=on;const cb=$('big').__c;
+ SN.forEach((s,i)=>{const c=$('sp'+i).__c;if(on){pzS[i]={h:hist[i].slice(),tn};if(c)c.fz=fzOff(c)}else{pzS[i]=null;if(c)c.fz=0}});
+ if(on){pzB={h:hist.map(a=>a.slice()),tn,conf:1-ent(belief)/LN,belief:belief.slice(),quar:quar.slice()};if(cb)cb.fz=fzOff(cb)}else{pzB=null;if(cb)cb.fz=0;tickT=0}
+ if(srv&&!fromSrv)send({pause:on});setSrc();render()}
+function pzCard(i){setPause(!paused)}
+function pzMain(){setPause(!paused)}
+function rOv(){const conf=1-ent(belief)/LN,nq=quar.filter(x=>x).length,qn=SN.filter((s,i)=>quar[i]).map(s=>s.n),dgn=SN.filter((s,i)=>!quar[i]&&rel[i]<.5).map(s=>s.n);
+ SN.forEach((s,i)=>{const h=hist[i],l=h[h.length-1];if(!l)return;const m=quar[i],lo=stat[i]=='degraded',ni=m&&l.inf&&isNI(i,l.inf);fd[i]+=((m?.3:1)-fd[i])*.2;$('sc'+i).className='card sc'+(m?' off':'');const ch=$('ch'+i);ch.textContent=m?{offline:'Offline',invalid:'Invalid',impossible:'Impossible',stuck:'Stuck'}[stat[i]]:recov[i]?'Recalibrating':lo?'Degraded':'Healthy';ch.className='chip '+(m||lo?'bad':recov[i]?'inf':'ok');
+  $('vl'+i).innerHTML=m?(ni?'<span class="tag inf">No info</span> no useful estimate':`<span class="tag inf">Inferred</span> ≈ <b>${l.inf.mu.toFixed(1)}</b> ± ${(1.645*l.inf.sd).toFixed(1)} ${s.u}`):`<b>${l.o.toFixed(1)}</b> ${s.u}`;rRl(i,m);
+  const r0=h[Math.max(0,h.length-30)].rv,dd=l.rv!=null&&r0!=null?Math.round((l.rv-r0)*100):null,dl=$('dl'+i);dl.textContent=m||dd==null?'':(dd>=0?'↑ +':'↓ −')+Math.abs(dd)+'%';dl.className='dl '+(dd<0?'dn':'up');$('ls'+i).textContent=m?'Last seen '+(lastSeen[i]||'–'):'';
+  rDg(i);$('hm'+i).textContent=hmsg[i]+(m&&meth[i]?(hmsg[i]?' ':'')+(unav[i]?meth[i]:'Estimated from: '+meth[i]+'.'):'');$('f'+i).textContent=fail[i]?'Restore':'Fail';$('f'+i).className=fail[i]?'on':'';$('s'+i).textContent=stuckV[i]!=null?'Unfreeze':'Freeze';$('s'+i).className=stuckV[i]!=null?'on':'';$('x'+i).textContent=glitch[i]?'Clear glitch':'Glitch';$('x'+i).className=glitch[i]?'on':'';[...'fgsxn'].forEach(k=>$(k+i).disabled=paused);$('n'+i).textContent=nanF[i]?'Clear NaN':'Report NaN';$('n'+i).className=nanF[i]?'on':'';$('g'+i).textContent=deg[i]?'Clear noise':'Add noise';$('g'+i).className=deg[i]?'on':'';const z=pzS[i];pzUI($('pz'+i),!!z,s.n+' waveform');$('pl'+i).hidden=!z;drawS($('sp'+i),z?z.h:h,s,60,{col:SC[i],tn:z?z.tn:tn,fade:fd[i],key:i,frozen:!!z})});
+ const act=5-nq,tr=rel.reduce((a,r,i)=>a+(quar[i]?0:r),0)/Math.max(1,act),hp=Math.round(100*(.4*act/5+.3*tr+.3*conf));hh.push(hp);if(hh.length>110)hh.shift();
+ const C=2*Math.PI*52,arc=.8*C;$('rt').setAttribute('stroke-dasharray',arc+' '+C);$('rp').setAttribute('stroke-dasharray',(hp/100*arc)+' '+C);$('hg').setAttribute('class','hring '+(hp>=80?'ok':hp>=50?'warn':'bad'));$('hv').textContent=hp+'%';
+ const hi0=Math.max(0,hh.length-30),hs=Math.round((hh.length-1-hi0)*.3),hdv=hp-hh[hi0];$('hd').textContent=hs<1?'':(hdv>=0?'↑ +':'↓ −')+Math.abs(hdv)+'% vs '+hs+' s ago';$('hd').className='hdl'+(hdv<0?' dn':'');drawA($('hs'),hh);
+ $('k1').textContent=act+'/5';$('k2').textContent=nMiss;$('k3').textContent=(100*nObs/Math.max(1,nObs+nMiss)).toFixed(1)+'%';$('k4').textContent=nRec;
+ const Z=pzB,sl=Z?Z.h[sel]:hist[sel],lt=sl[sl.length-1],cz=Z?Z.conf:conf,qz=Z?Z.quar:quar,xl=[0,.25,.5,.75,1].map(f=>f==1?(Z?'paused':'now'):'−'+Math.round((1-f)*109*.3)+' s'),tip=!lt?null:lt.inf?(qz[sel]&&lt.inf.sd>.9*pred(BASE,sel).sd?['No useful estimate']:['Reconstructed','Machine-state confidence: '+Math.round(cz*100)+'%']):['Observed','Reliability: '+Math.round(lt.r*100)+'%'];
+ $('lgo').style.background=SC[sel];pzUI($('pzbig'),!!Z,'main chart',$('pzbig').lastElementChild);drawS($('big'),sl,SN[sel],110,{axes:1,xl,col:SC[sel],tip,tn:Z?Z.tn:tn,fade:fd[sel],key:sel,frozen:!!Z});
+ const k=belief.indexOf(Math.max(...belief)),s=SN[sel];const bz=Z?Z.belief:belief,kz=bz.indexOf(Math.max(...bz));$('why').textContent=(Z?'Paused: simulation, sensor calculations, fault detection and recommendations are stopped. ':'')+`Why: the fused belief ${Z?'was':'is'} ${ST[kz]} (${Math.round(bz[kz]*100)}%), where ${s.n.toLowerCase()} is typically ${s.m[kz]} ${s.u}.`;
+ belief.forEach((p,j)=>{$('p'+j).style.width=p*100+'%';$('pv'+j).textContent=Math.round(p*100)+'%'});$('conf').textContent=Math.round(conf*100)+'%';$('cbar').style.width=conf*100+'%';$('vs').textContent=srv&&srvGate&&!srvGate.predicted_state?'Uncertain':ST[k];
+ $('mdl').textContent=!srv?'Models: built-in Bayesian demo engine.':srvNN?`Models: Bayesian fusion + transformer (${srvNN.models} nets). Agreement ${Math.round(srvNN.agreement*100)}%. Gate: ${srvGate.decision}${srvGate.reasons.length?' ('+srvGate.reasons.join('; ')+')':''}.`:'Models: Bayesian fusion only (no transformer checkpoints loaded).';
+ let bi=-1,bv=.02;VOI.forEach((v,i)=>{if(v>bv){bv=v;bi=i}});$('voi').innerHTML=bi<0?'Best sensor to restore: none needed':`Best sensor to restore: <b style="color:var(--ink)">${SN[bi].n}</b> (+${Math.round(bv*100)} pts confidence)`;$('cov').textContent=cov[1]?cov[0]+' of '+cov[1]+' inside':'–';
+ let rk=conf>=.7?0:conf>=.45?1:2;if(dgn.length||nq>=3)rk=Math.max(rk,1);if(srv&&srvGate)rk={act:0,verify:1,escalate:2}[srvGate.decision];const lq=jn(qn.map(x=>x.toLowerCase()));
+ $('rmsg').textContent=nq?(rk==0?`Keep operating. The system can reliably reconstruct ${lq} from the remaining sensors.`:rk==1?`Use with caution. ${jn(qn)} ${nq>1?'are':'is'} estimated from the remaining sensors with moderate confidence.`:`Verify manually. The remaining sensors cannot reliably recover ${lq}.`):dgn.length?`Keep operating. ${jn(dgn)} ${dgn.length>1?'look':'looks'} degraded, so ${dgn.length>1?'they are':'it is'} trusted less until ${dgn.length>1?'they recover':'it recovers'}.`:'Keep operating. All sensors are reporting, so nothing needs to be reconstructed.';
+ const A=nq&&rk==2?['Inspect the offline sensors.','Reconstruction is not reliable enough to act on.']:dgn.length?['Schedule maintenance for '+jn(dgn)+'.','Its trust has fallen below 50%.']:rk==1?['Verify critical readings manually.','Estimates are usable but uncertain.']:['No immediate action required.','Monitor for any increase in uncertainty.'];
+ const AL0=alerts(),ad=AL0.find(a=>a.category&&a.kind!='precursor')||AL0.find(a=>a.category);if(ad){A[0]=SFD.ACTIONS[ad.category][0];A[1]=ad.sensor+': '+ad.cause+'.'}$('ract').textContent=A[0];$('rsub').textContent=A[1]+(bi>=0?` Restoring ${SN[bi].n} first adds about ${Math.round(bv*100)} points of confidence.`:'');$('rconf').textContent=Math.round(conf*100)+'%';$('roff').textContent=nq+' of 5';const rr=$('rrisk');rr.textContent=['Low','Medium','High'][rk];rr.className='chip '+['ok','warn','bad'][rk];const AL=alerts();$('bell').classList.toggle('al',AL.length>0);$('alb').hidden=!AL.length;$('alb').textContent=AL.length;$('alr').innerHTML=AL.length?AL.slice(0,3).map(a=>`<div class="al"><span class="tag ${SEV[a.sev][0]}">${SEV[a.sev][1]}</span><span><b>${a.sensor}</b>: ${a.title}<small>${a.cause?'Diagnosis: '+a.cause+'. ':''}${a.action}</small></span></div>`).join('')+(AL.length>3?`<div class="mut" style="font-size:12px">+${AL.length-3} more on the Insights page</div>`:''):'<div class="mut" style="font-size:13px">No active alerts.</div>';
+ const I=[nq?['warn',`${nq} of 5 sensors not reporting valid data`]:['ok','All 5 sensors reporting valid data'],nq?[conf>=.45?'ok':'warn',`Reconstructing ${lq} from the remaining sensors`]:['ok','No reconstruction needed'],[conf>=.7?'ok':'warn',`Machine state ${ST[k].toLowerCase()} at ${Math.round(conf*100)}% confidence`]];if(cov[1])I.push([cov[0]/cov[1]>=.8?'ok':'warn',`Restored sensors landed inside the band ${cov[0]} of ${cov[1]} times`]);
+ $('ins').innerHTML=I.map(([c,t])=>`<li><span class="ck ${c=='ok'?'':'warn'}">${ic(c=='ok'?'check':'warn')}</span>${t}</li>`).join('');
+ if(!paused)$('clk').textContent=new Date().toLocaleTimeString([],{hour12:false});[...$('truth').children].forEach(b=>b.disabled=paused);$('demo').disabled=paused;rEv();$('ev').innerHTML=ev.slice(0,5).map(e=>{const c=/offline|invalid|impossible|stuck|degraded|outside|disagree/i.test(e[1])?'bad':/valid again|restored|inside|unfrozen|removed|cleared|started/i.test(e[1])?'ok':'';return `<li class="${c}"><small>${e[0]}</small><span>${e[1]}</span></li>`}).join('')}
+const SEV={critical:['bad','Critical',0],high:['bad','High',1],medium:['warn','Medium',2],low:['inf','Low',3]};
+function alerts(){if(srv&&srvAl)return srvAl;const a=[],nq=quar.filter(x=>x).length;
+ SN.forEach((s,i)=>{const t=stat[i],d=dgx[i];let A=null;
+  if(t=='invalid')A=['critical','Invalid reading (NaN or Infinity)','Rejected and excluded from all calculations. Inspect the sensor, its converter and its wiring or link. Trust it again only after valid readings return.'];
+  else if(t=='offline')A=['high','Offline: no data','Estimating it from the other sensors; verify critical readings manually until it returns.'];
+  else if(t=='impossible')A=['high','Impossible reading','Outside the physical range, so it is rejected. Inspect or recalibrate the sensor.'];
+  else if(t=='stuck')A=['high','Frozen sensor','The same value keeps repeating, so it is rejected. Inspect the sensor and restart it if possible.'];
+  else if(t=='degraded')A=[rel[i]<.3?'high':'medium',/scatter/.test(hmsg[i])?'Noisy readings':'Readings disagree with the other sensors','It is trusted less until it recovers. Inspect for interference or drift and recalibrate.'];
+  else if(recov[i])A=['low','Recalibrating','Valid again and trust is being re-earned. No action needed.'];
+  else if(d&&d.kind=='precursor')A=['medium',d.headline,'No reading has been lost yet; act before it is.'];
+  if(A){const al={i,sev:A[0],sensor:s.n,title:A[1],action:(t=='healthy'&&recov[i])||!d?A[2]:d.action+' '+A[2],msg:hmsg[i]||''};if(d)Object.assign(al,{category:d.category,diag:d.status,cause:d.headline,steps:d.steps,kind:d.kind});a.push(al)}});
+ if(nq>=3)a.push({i:-1,sev:'critical',sensor:'System',title:nq+' of 5 sensors unavailable',action:'Reconstruction is unreliable. Do not rely on estimates; verify manually.',msg:''});
+ return a.sort((x,y)=>SEV[x.sev][2]-SEV[y.sev][2])}
+function recList(){const conf=1-ent(belief)/LN,AL=alerts(),o=AL.map(a=>[SEV[a.sev][0],a.sensor+': '+a.title,(a.msg?a.msg+' ':'')+(a.cause?'Diagnosis: '+a.cause+'. ':'')+a.action,SEV[a.sev][1]]);quar.forEach((f,i)=>{if(!f)return;const h=hist[i][hist[i].length-1],q=h&&h.inf;if(!q)return;const s=SN[i];if(isNI(i,q))o.push(['bad',s.n+': do not rely on an estimate',(hmsg[i]?hmsg[i]+' ':'')+'This sensor is independent of the others, so any reconstruction is a guess. Hold the last measured value and flag it.','Verify manually']);else o.push([conf>=.7?'ok':conf>=.45?'inf':'bad',`${s.n}: estimated ${q.mu.toFixed(1)} ± ${(1.645*q.sd).toFixed(1)} ${s.u}`,`${hmsg[i]} Confidence ${Math.round(conf*100)}%. Method: cross-sensor Bayesian reconstruction from the remaining sensors.`,conf>=.7?'Safe to use':conf>=.45?'Use with caution':'Verify manually'])});
+ let bi=-1,bv=.02;VOI.forEach((v,i)=>{if(v>bv){bv=v;bi=i}});if(bi>=0)o.push(['inf','Restore '+SN[bi].n+' first',`It would raise confidence by about ${Math.round(bv*100)} points.`,'Priority']);if(!o.length)o.push(['ok','All sensors healthy','No action required.','All clear']);
+ return o}
+ // Persistent recommendation history
+const RECOMMENDATION_HISTORY_KEY = 'sensefusion_recommendation_history';
+
+let recommendationHistory = JSON.parse(
+    localStorage.getItem(RECOMMENDATION_HISTORY_KEY) || '[]'
+);
+
+function saveRecommendationHistory(items) {
+    const now = new Date().toISOString();
+
+    items.forEach(item => {
+        const [severity, title, explanation, action] = item;
+
+        const key = JSON.stringify([
+            severity, title, explanation, action
+        ]);
+
+        const existing = recommendationHistory.find(
+            r => r.key === key && r.status === 'active'
+        );
+
+        if (!existing) {
+            recommendationHistory.push({
+                id: crypto.randomUUID(),
+                key,
+                timestamp: now,
+                severity,
+                title,
+                explanation,
+                action,
+                status: 'active',
+                resolved_at: null
+            });
+        }
+    });
+
+    localStorage.setItem(
+        RECOMMENDATION_HISTORY_KEY,
+        JSON.stringify(recommendationHistory)
+    );
+}
+function rRec(){
+    const o = recList();
+
+    // Save recommendations to persistent history
+    saveRecommendationHistory(o);
+
+    const h = dgSection() + o.map(r =>
+        `<div class="card rec ${r[0]}">
+            <span class="tag ${r[0]}" style="float:right">${r[3]}</span>
+            <b>${r[1]}</b>
+            <div class="mut">${r[2]}</div>
+        </div>`
+    ).join('');
+
+    if(h !== lastRec){
+        lastRec = h;
+        $('recs').innerHTML = h;
+    }
+}
+function mkMask(T,p,pat){const m=Array(T).fill(0),n=Math.round(p*T);let c=0;if(pat=='gap'){const a=Math.floor(Math.random()*(T-n));for(let i=a;i<a+n;i++)m[i]=1}else while(c<n){const a=Math.floor(Math.random()*T),L=pat=='burst'?2+Math.floor(Math.random()*4):1;for(let i=a;i<Math.min(T,a+L)&&c<n;i++)if(!m[i]){m[i]=1;c++}}return m}
+function met(est,tr,M){const ix=M.map((m,t)=>m?t:-1).filter(t=>t>=0),mu=ix.reduce((a,t)=>a+tr[t],0)/ix.length;let ae=0,se=0,st=0;ix.forEach(t=>{const e=est[t]-tr[t];ae+=Math.abs(e);se+=e*e;st+=(tr[t]-mu)**2});return{mae:ae/ix.length,rmse:Math.sqrt(se/ix.length),r2:1-se/st}}
+function runLab(j,p,pat,T=300){let s=pickB(BASE);const X=[],sg=SN.map((q,i)=>mkSig(i));for(let t=0;t<T;t++){if(Math.random()>.96)s=pickB(BASE);X.push(SN.map((q,i)=>clip(sg[i](q.m[s]),q)))}
+ const tr=X.map(r=>r[j]),M=mkMask(T,p,pat),U=[...Array(T).keys()].filter(t=>!M[t]),um=U.reduce((a,t)=>a+tr[t],0)/U.length;
+ const interp=tr.map((v,t)=>{if(!M[t])return v;let a=t-1,b=t+1;while(a>=0&&M[a])a--;while(b<T&&M[b])b++;return a<0?tr[b]:b>=T?tr[a]:tr[a]+(tr[b]-tr[a])*(t-a)/(b-a)});
+ const knn=tr.map((v,t)=>{if(!M[t])return v;return U.map(u=>[SN.reduce((a,q,i)=>i==j?a:a+((X[t][i]-X[u][i])/q.sd)**2,0),u]).sort((a,b)=>a[0]-b[0]).slice(0,7).reduce((a,x)=>a+tr[x[1]],0)/7});
+ let b=BASE.slice();const mu=[],sd=[],bel=[];X.forEach((r,t)=>{b=post(-1,r.map((v,i)=>i==j&&M[t]?null:v),b.map((x,k)=>.92*x+.08*BASE[k]),R1);bel.push(b);const q=pred(b,j);mu.push(M[t]?q.mu:r[j]);sd.push(M[t]?q.sd:0)});
+ const rows=[['Linear interpolation',interp],['Mean fill',tr.map((v,t)=>M[t]?um:v)],['KNN (k=7)',knn],['SenseFusion',mu]].map(([n,e])=>({n,...met(e,tr,M)})),ix=U.length?[...Array(T).keys()].filter(t=>M[t]):[];
+ const cv=ix.filter(t=>Math.abs(tr[t]-mu[t])<=1.645*sd[t]).length/ix.length,cf=ix.reduce((a,t)=>a+1-ent(bel[t])/LN,0)/ix.length;return{j,p,pat,tr,M,mu,sd,bel,rows,cv,cf,ix,interp,knn}}
+function showLab(){const r=lab;if(!r)return;const best=Math.min(...r.rows.map(x=>x.rmse));$('mt').innerHTML='<table><tr><th>Method</th><th>MAE</th><th>RMSE</th><th>R²</th></tr>'+r.rows.map(x=>`<tr class="${x.rmse==best?'best':''}"><td>${x.n}</td><td>${x.mae.toFixed(2)}</td><td>${x.rmse.toFixed(2)}</td><td>${x.r2.toFixed(2)}</td></tr>`).join('')+`</table><p class="mut">SenseFusion 90% bands covered ${Math.round(r.cv*100)}% of hidden readings; mean confidence ${Math.round(r.cf*100)}%.</p>`;
+ const t=r.ix[Math.floor(r.ix.length/2)],k=r.bel[t].indexOf(Math.max(...r.bel[t])),s=SN[r.j];$('lx').textContent=`Why: at step ${t}, the other sensors point to ${ST[k]} (${Math.round(r.bel[t][k]*100)}%), so ${s.n.toLowerCase()} is expected near ${r.mu[t].toFixed(1)} ± ${(1.645*r.sd[t]).toFixed(1)} ${s.u}. The hidden true value was ${r.tr[t].toFixed(1)}.`;drawLab()}
+function drawLab(){if(!lab)return;const r=lab,H=r.tr.map((v,t)=>r.M[t]?{o:null,inf:{mu:r.mu[t],sd:r.sd[t]},tr:v}:{o:v});drawS($('lc'),H,SN[r.j],H.length,{static:1,key:'lab'+r.j,col:SC[r.j],axes:1,xl:[0,.25,.5,.75,1].map(f=>Math.round(f*(H.length-1)))})}
+const BM={"machine":{"cols":["footfall","tempMode","AQ","USS","CS","VOC","RP","IP","Temperature"],"n_test":235,"p":{"0.1":{"Mean fill":{"mae":0.855,"rmse":1.04,"r2":-0.0},"KNN imputer":{"mae":0.741,"rmse":0.944,"r2":0.177},"Iterative imputer":{"mae":0.78,"rmse":0.977,"r2":0.117},"Random Forest":{"mae":0.762,"rmse":0.982,"r2":0.108},"SenseFusion (Bayes)":{"mae":0.773,"rmse":0.973,"r2":0.125,"cov":0.91}},"0.3":{"Mean fill":{"mae":0.85,"rmse":1.022,"r2":-0.003},"KNN imputer":{"mae":0.77,"rmse":0.977,"r2":0.084},"Iterative imputer":{"mae":0.786,"rmse":0.972,"r2":0.092},"Random Forest":{"mae":0.778,"rmse":0.985,"r2":0.069},"SenseFusion (Bayes)":{"mae":0.806,"rmse":0.982,"r2":0.073,"cov":0.937}},"0.5":{"Mean fill":{"mae":0.884,"rmse":1.064,"r2":-0.001},"KNN imputer":{"mae":0.825,"rmse":1.04,"r2":0.043},"Iterative imputer":{"mae":0.817,"rmse":1.006,"r2":0.105},"Random Forest":{"mae":0.837,"rmse":1.049,"r2":0.026},"SenseFusion (Bayes)":{"mae":0.842,"rmse":1.029,"r2":0.063,"cov":0.926}}},"per_sensor":{"footfall":{"Mean fill":0.992,"KNN imputer":1.046,"Iterative imputer":0.989,"Random Forest":1.017,"SenseFusion (Bayes)":0.992},"tempMode":{"Mean fill":1.006,"KNN imputer":1.01,"Iterative imputer":0.96,"Random Forest":0.985,"SenseFusion (Bayes)":1.007},"AQ":{"Mean fill":1.06,"KNN imputer":0.816,"Iterative imputer":0.867,"Random Forest":0.82,"SenseFusion (Bayes)":0.877},"USS":{"Mean fill":1.102,"KNN imputer":0.895,"Iterative imputer":0.898,"Random Forest":0.865,"SenseFusion (Bayes)":0.967},"CS":{"Mean fill":1.162,"KNN imputer":1.009,"Iterative imputer":1.035,"Random Forest":1.015,"SenseFusion (Bayes)":1.162},"VOC":{"Mean fill":0.984,"KNN imputer":0.719,"Iterative imputer":0.768,"Random Forest":0.732,"SenseFusion (Bayes)":0.728},"RP":{"Mean fill":1.022,"KNN imputer":0.95,"Iterative imputer":0.955,"Random Forest":0.941,"SenseFusion (Bayes)":1.021},"IP":{"Mean fill":1.044,"KNN imputer":0.975,"Iterative imputer":0.944,"Random Forest":0.943,"SenseFusion (Bayes)":1.035},"Temperature":{"Mean fill":1.045,"KNN imputer":0.97,"Iterative imputer":0.978,"Random Forest":0.927,"SenseFusion (Bayes)":1.023}}},"temporal":{"n_test":17632,"p":{"0.1":{"Linear interpolation":{"mae":0.043,"rmse":0.069,"r2":0.999},"KNN imputer":{"mae":0.06,"rmse":0.081,"r2":0.999},"Iterative imputer":{"mae":0.241,"rmse":0.536,"r2":0.962},"Random Forest":{"mae":0.219,"rmse":0.549,"r2":0.961}},"0.3":{"Linear interpolation":{"mae":0.047,"rmse":0.112,"r2":0.998},"KNN imputer":{"mae":0.067,"rmse":0.157,"r2":0.997},"Iterative imputer":{"mae":0.693,"rmse":1.13,"r2":0.833},"Random Forest":{"mae":0.607,"rmse":1.091,"r2":0.844}},"0.5":{"Linear interpolation":{"mae":0.096,"rmse":0.473,"r2":0.971},"KNN imputer":{"mae":0.124,"rmse":0.562,"r2":0.959},"Iterative imputer":{"mae":1.274,"rmse":1.8,"r2":0.576},"Random Forest":{"mae":1.158,"rmse":1.732,"r2":0.608}}}}};let mlSet='machine';
+function rMl(){const d=BM[mlSet],ps=['0.1','0.3','0.5'],ms=Object.keys(d.p['0.1']),mac=mlSet=='machine';
+ let h=`<div class="card"><h3>Reconstruction error as readings go missing</h3><table><tr><th>Method</th>${ps.map(p=>`<th colspan="2">${p*100}% missing<br><small>RMSE · R²</small></th>`).join('')}</tr>`;
+ ms.forEach(m=>{h+=`<tr><td>${m}</td>`+ps.map(p=>{const b=Math.min(...ms.map(x=>d.p[p][x].rmse)),r=d.p[p][m];return `<td class="${r.rmse==b?'bw':''}">${r.rmse.toFixed(2)}</td><td>${r.r2.toFixed(2)}${r.cov!=null?` <small>band cov ${Math.round(r.cov*100)}%</small>`:''}</td>`}).join('')+'</tr>'});
+ h+=`</table><p class="mut">${mac?'Units are standardized (1.00 = no better than guessing the average). Test rows: '+d.n_test+'.':'Units are °C. Each test case hides the centre reading of a 7-step window plus the stated share of its neighbours. Test windows: '+d.n_test+'.'} Best RMSE per column is shaded.</p></div>`;
+ if(mac){const cs=d.cols,mm=Object.keys(d.per_sensor[cs[0]]);h+=`<div class="card"><h3>Which sensors can be reconstructed? (one sensor missing, RMSE)</h3><table><tr><th>Sensor</th>${mm.map(m=>'<th>'+m+'</th>').join('')}</tr>${cs.map(c=>`<tr><td>${c}</td>${mm.map(m=>{const v=d.per_sensor[c][m];return `<td class="${v<.9?'g':''}">${v.toFixed(2)}</td>`}).join('')}</tr>`).join('')}</table><p class="mut">Green = clearly better than the average (below 0.90). Only VOC, AQ and USS are recoverable from the other sensors.</p></div>`}
+ h+=`<div class="card rec"><h3>What this shows</h3><p>${mac?'On this real data every method lands close to mean fill: most sensors carry little information about each other, so reconstruction is limited. VOC, AQ and USS are the exception. SenseFusion is the only method here that also gives an uncertainty band, and its 90% bands covered 91% to 94% of hidden readings, so its stated confidence is honest. Note that it uses the failure label during fitting and the other methods do not.':'For short gaps in a smooth 5-minute temperature series, plain linear interpolation wins (about 0.07 °C error at 10%). KNN is close, and the Iterative imputer and Random Forest are clearly worse. A separate Random Forest trained to correct the interpolation did not beat it either. Use cross-sensor models where sensors share information, and interpolation for short single-sensor gaps.'}</p></div>`;$('mlb').innerHTML=h}
+function send(o){if(ws&&ws.readyState==1)ws.send(JSON.stringify(o))}
+function setTruth(k){if(srv)send({truth:k});else truth=k}
+function resetAll(){if(paused)setPause(false);init();if(srv)send({reset:1})}
+function setSrc(){$('src').textContent=(srv?'Source: server (/ws)':'Source: built-in demo simulator (server not connected)')+(paused?' · Paused':'')}
+function apply(m){if(m.ack){if(typeof m.paused=='boolean'&&m.paused!==paused)setPause(m.paused,true);return}if(paused)return;truth=m.truth;belief=m.belief.map(v=>Number.isFinite(v)?v:0);const f=m.faults||{},fl=k=>SN.map((s,i)=>f[k]&&f[k][i]?1:0),wasQ=quar.slice(),prevS=stat.slice(),now=new Date().toLocaleTimeString([],{hour12:false});
+ fail=fl('fail');deg=fl('deg');glitch=fl('glitch');nanF=fl('nan');stuckV=SN.map((s,i)=>f.stuck&&f.stuck[i]?1:null);
+ m.sensors.forEach((s,i)=>{const ok=Number.isFinite(s.value),inf=s.source=='inferred'&&ok&&Number.isFinite(s.lo)&&Number.isFinite(s.hi)?{mu:s.value,sd:Math.max(.01,(s.hi-s.lo)/3.29)}:null;
+  if(Number.isFinite(s.trust))rel[i]=s.trust;stat[i]=s.status;hmsg[i]=s.message||'';quar[i]=['offline','invalid','impossible','stuck'].includes(s.status)?1:0;
+  if(wasQ[i]&&!quar[i]){recov[i]=1;const l=lastInf[i];if(l&&ok){const hit=Math.abs(s.value-l.mu)<=1.645*l.sd;cov[1]++;if(hit)cov[0]++;log(SN[i].n+' is valid again. Estimate '+l.mu.toFixed(1)+' ± '+(1.645*l.sd).toFixed(1)+', real reading '+s.value.toFixed(1)+': '+(hit?'inside':'outside')+' the band. Trust re-earned from 20%.')}else log(SN[i].n+' is valid again.')}
+  if(recov[i]&&rel[i]>.75){recov[i]=0;log(SN[i].n+' trust restored.')}
+  if(stat[i]!=prevS[i]){if(['stuck','impossible','invalid'].includes(stat[i]))log(SN[i].n+': '+hmsg[i]);else if(stat[i]=='degraded'&&!recov[i])log(SN[i].n+(/scatter/.test(hmsg[i])?' looks degraded: its readings scatter far more than normal.':' looks degraded: it disagrees with the other sensors.'))}
+  const p={o:!inf&&ok&&s.source=='measured'?s.value:null,r:rel[i],rv:s.reliability&&s.reliability.value,inf};if(p.o==null&&!inf)p.inf=pred(belief,i);if(p.o==null){lastInf[i]=p.inf;nMiss++;nRec++;VOI[i]=m.voi?m.voi[i]:.85*VOI[i]+.15*voi(i)}else{nObs++;VOI[i]=0;lastSeen[i]=now}
+  unav[i]=s.source=='unavailable'?1:0;dgx[i]=s.diagnosis||null;rlx[i]=s.reliability||null;tel[i]=s.telemetry||null;scnS[i]=f.scenario&&f.scenario[i]?f.scenario[i]:null;meth[i]=s.method&&s.method!='measured'?s.method:s.reason||'';if(s.recovery!==undefined)recov[i]=s.recovery?1:0;
+  hist[i].push(p);if(hist[i].length>110)hist[i].shift()});
+ srvAl=m.alerts||null;srvGate=m.gate||null;srvNN=m.neural;const e=m.evidence;if(e)evd={pb:e.prior_bits,rows:e.rows.map(r=>({i:SN.findIndex(q=>q.n.toLowerCase()==r.sensor),v:r.value,tr:r.trust,bits:r.bits})),tot:e.total_bits,pp:e.posterior,txt:e.summary};tn++;render()}
+function connect(){setSrc();if(location.protocol=='file:'||!window.WebSocket)return;let sock;try{sock=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host+'/ws')}catch(e){return}
+ sock.onopen=()=>{ws=sock;init();srv=true;setSrc()};sock.onmessage=e=>{try{apply(JSON.parse(e.data))}catch(x){console.error('bad message',x)}};sock.onclose=()=>{if(srv){srv=false;ws=null;init();setSrc()}}}
+function csv(rows) {
+    return rows.map(row =>
+        row.map(value => {
+            const text = String(value ?? '');
+            return '"' + text.replace(/"/g, '""') + '"';
+        }).join(',')
+    ).join('\r\n');
+}
+function rRep(){const h0=hist[0].length,hd=['t'];SN.forEach(s=>hd.push(s.n,s.n+'_source',s.n+'_lo',s.n+'_hi'));const rows=[hd];for(let t=0;t<h0;t++){const r=[t];SN.forEach((s,i)=>{const p=hist[i][t];r.push(...(p.inf?[p.inf.mu.toFixed(2),'inferred',(p.inf.mu-1.645*p.inf.sd).toFixed(2),(p.inf.mu+1.645*p.inf.sd).toFixed(2)]:[p.o.toFixed(2),'measured','','']))});rows.push(r)}$('c1').value=csv(rows);
+ if(lab){const r=lab,o=[['t','true_value','hidden','linear_interp','knn','sensefusion','sf_lo','sf_hi']];r.tr.forEach((v,t)=>o.push([t,v.toFixed(2),r.M[t],r.M[t]?r.interp[t].toFixed(2):'',r.M[t]?r.knn[t].toFixed(2):'',r.M[t]?r.mu[t].toFixed(2):'',r.M[t]?(r.mu[t]-1.645*r.sd[t]).toFixed(2):'',r.M[t]?(r.mu[t]+1.645*r.sd[t]).toFixed(2):'']));$('c2').value=csv(o)}else $('c2').value='Run the Failure Lab first.';
+ $('sum').textContent=`${nObs+nMiss} sensor readings so far: ${nMiss} missing (${(100*nMiss/Math.max(1,nObs+nMiss)).toFixed(1)}%), all ${nRec} labeled inferred. Band check on restored sensors: ${cov[1]?cov[0]+' of '+cov[1]+' inside':'none yet'}.`}
+ function downloadCombinedCSV() {
+    const sections = [];
+
+    // SECTION 1: SENSOR READINGS
+    sections.push(['SENSOR READINGS']);
+    sections.push(['t', ...SN.flatMap(s => [
+        s.n,
+        s.n + '_source',
+        s.n + '_lo',
+        s.n + '_hi'
+    ])]);
+
+    const totalTicks = hist[0].length;
+
+    for (let t = 0; t < totalTicks; t++) {
+        const row = [t];
+
+        SN.forEach((s, i) => {
+            const p = hist[i][t];
+
+            row.push(...(
+                p.inf
+                    ? [
+                        p.inf.mu.toFixed(2),
+                        'inferred',
+                        (p.inf.mu - 1.645 * p.inf.sd).toFixed(2),
+                        (p.inf.mu + 1.645 * p.inf.sd).toFixed(2)
+                    ]
+                    : [p.o.toFixed(2), 'measured', '', '']
+            ));
+        });
+
+        sections.push(row);
+    }
+
+    // SECTION 2: FAILURE LAB
+    sections.push([]);
+    sections.push(['FAILURE LAB RESULTS']);
+
+    if (lab) {
+        sections.push([
+            't', 'true_value', 'hidden', 'linear_interp',
+            'knn', 'sensefusion', 'sf_lo', 'sf_hi'
+        ]);
+
+        lab.tr.forEach((v, t) => {
+            sections.push([
+                t,
+                v.toFixed(2),
+                lab.M[t],
+                lab.M[t] ? lab.interp[t].toFixed(2) : '',
+                lab.M[t] ? lab.knn[t].toFixed(2) : '',
+                lab.M[t] ? lab.mu[t].toFixed(2) : '',
+                lab.M[t] ? (lab.mu[t] - 1.645 * lab.sd[t]).toFixed(2) : '',
+                lab.M[t] ? (lab.mu[t] + 1.645 * lab.sd[t]).toFixed(2) : ''
+            ]);
+        });
+    } else {
+        sections.push(['Run the Failure Lab first']);
+    }
+
+    // SECTION 3: RECOMMENDATION HISTORY
+    sections.push([]);
+    sections.push(['RECOMMENDATION HISTORY']);
+
+    sections.push([
+        'timestamp',
+        'severity',
+        'title',
+        'explanation',
+        'recommended_action',
+        'status',
+        'resolved_at'
+    ]);
+
+    recommendationHistory.forEach(r => {
+        sections.push([
+            r.timestamp,
+            r.severity,
+            r.title,
+            r.explanation,
+            r.action,
+            r.status,
+            r.resolved_at || ''
+        ]);
+    });
+
+    // CREATE AND DOWNLOAD CSV
+    const content = '\uFEFF' + csv(sections);
+    const blob = new Blob([content], {
+        type: 'text/csv;charset=utf-8;'
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'SenseFusion_Complete_Report.csv';
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+$('downloadCsv').addEventListener('click', downloadCombinedCSV);
+const DGC={confirmed:['inf','Confirmed'],suspected:['warn','Suspected'],unknown:['unk','Unknown']},KIND={availability:'Availability failure: no data is arriving',data_quality:'Data quality failure: data arrives but is wrong',precursor:'Early warning: data is still valid'},pc=v=>Math.round(v*100)+'%';
+const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function stab(i){const r=H[i].res;if(r.length<NW)return null;const t=r.reduce((a,b)=>a+b,0);return t<=30?1:Math.max(0,(NL-t)/(NL-30))}
+function mkDg(i){const h=H[i];RL[i].add(h.gap?'missing':quar[i]?'rejected':'valid',agr[i]==null?1:agr[i]);dgx[i]=SFD.diagnose(stat[i],{pattern:hmsg[i]},tel[i]);rlx[i]=RL[i].summary(stab(i),quar[i]?'unavailable':'active')}
+function dgHead(d){const c=d.kind=='precursor'?['warn','Early warning']:DGC[d.status];return `<div class="dgh"><span class="tag ${c[0]}">${c[1]}</span><b>${d.status=='unknown'?'Cause Unknown':d.label}</b></div>`}
+function dgDetail(d){const L=t=>`<div class="dgl">${t}</div>`;let h=`<p class="dgk">${KIND[d.kind]}${d.simulated?' &middot; <span class="tag inf">Simulated telemetry</span>':''}</p><p>${esc(d.summary)}</p>`;
+ if(d.kind=='availability'&&d.symptom)h+=`<p><b>Observed:</b> ${esc(d.symptom)}</p>`;
+ if(d.evidence.length)h+=L('Evidence')+'<ul class="ev">'+d.evidence.map(e=>`<li><span class="tag ${e.strength=='direct'?'ok':'warn'}">${e.strength}</span><span>${esc(e.text)}</span></li>`).join('')+'</ul>';
+ if(d.contributing)h+=L('Possible contributing cause')+`<p>${d.contributing.label}: ${esc(d.contributing.note)}</p><ul class="ev">`+d.contributing.evidence.map(e=>`<li><span class="tag warn">${e.strength}</span><span>${esc(e.text)}</span></li>`).join('')+'</ul>';
+ if(d.ruled_out.length)h+=L('Ruled out')+'<ul>'+d.ruled_out.map(r=>`<li><b>${SFD.LABEL[r.category]}:</b> ${esc(r.text)}</li>`).join('')+'</ul>';
+ if(d.normal.length)h+=L('Normal signals')+'<ul>'+d.normal.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>';
+ if(d.not_reported.length)h+=L('Not reported')+`<p class="mut">${d.not_reported.join(', ')}. A missing signal is not a normal signal.</p>`;
+ if(d.alternatives.length)h+=L('Also consider')+`<p>${d.alternatives.join(', ')}</p>`;
+ h+=L('Confidence')+`<p>${d.confidence?`<b>${d.confidence.level}</b>. ${esc(d.confidence.basis)} This is a label from the number of agreeing signals, not a probability.`:'Not assessed: no cause can be named, so there is nothing to be confident about.'}</p>`;
+ return h+L('Recommended action')+`<p><b>${d.action}</b></p><ol>`+d.steps.map(t=>`<li>${t}</li>`).join('')+'</ol>'}
+function rDg(i){const d=dgx[i],e=$('dg'+i),dd=$('dd'+i);if(!d){e.hidden=dd.hidden=true;return}e.hidden=dd.hidden=false;const k=JSON.stringify([d.kind,d.category,d.status,d.summary,d.evidence.length,d.not_reported.length]);if(e.dataset.k!=k){e.dataset.k=k;e.innerHTML=dgHead(d)+`<div class="dgs">${esc(d.summary)}</div>`;$('de'+i).innerHTML=dgDetail(d)}}
+function rRl(i,m){const r=rlx[i],t=$('rl'+i),n=$('rs'+i);if(!r){t.textContent=m?'–':pc(rel[i]);n.textContent='';return}
+ t.className=r.status=='ok'?'':'sm';n.textContent='';
+ if(r.status=='ok'){t.textContent=pc(r.value);const w=r.factors.filter(f=>f.used).sort((a,b)=>a.value-b.value)[0];if(w&&w.value<.9)n.textContent='Limited by: '+w.name.toLowerCase()+' ('+pc(w.value)+')'}
+ else{t.textContent=r.status=='unavailable'?'Not measurable':'Insufficient Data';n.textContent=r.reason||''}
+ const k=JSON.stringify(r),f=$('rf'+i);if(f.dataset.k!=k){f.dataset.k=k;f.innerHTML=r.factors.map(x=>`<div class="fct${x.used?'':' no'}"><span>${x.name}</span><b>${x.value==null?'n/a':pc(x.value)}${x.used?'':' <small>(not used)</small>'}</b><small>${x.note}</small></div>`).join('')+'<p>Reliability multiplies the factors in use, over the last '+r.window+' ticks and valid readings only. Missing readings lower availability, not reliability. It needs '+r.min_valid+' valid readings.</p>'}}
+function dgSection(){const L=SN.map((s,i)=>dgx[i]?`<div class="card dgc"><div class="ct"><h3>${s.n}</h3>${dgHead(dgx[i])}</div><div class="dgd">${dgDetail(dgx[i])}</div></div>`:'').join('');
+ return `<div class="card"><h3 style="margin-bottom:6px">Failure diagnosis</h3><p class="lgd"><b>Confirmed</b>: two or more independent signals agree, at least one a direct measurement. <b>Suspected</b>: some evidence, not enough to confirm. <b>Unknown</b>: nothing is reported, or the evidence conflicts. Nothing is guessed to fill a gap.</p>${L?'':'<p class="mut" style="margin:0">No sensor needs a diagnosis right now.</p>'}</div>`+L}
+function telRows(t){const R=[['Heartbeat',t&&t.hb?t.hb.state+(t.hb.resets?', '+t.hb.resets+' reboots':''):null],['Supply voltage',t&&t.volt!=null?t.volt.toFixed(2)+' V':null],['Network',t&&t.link?[t.link.gateway&&'gateway '+t.link.gateway,t.link.mqtt,t.link.rssi!=null&&Math.round(t.link.rssi)+' dBm'].filter(Boolean).join(', '):null],['Self-test',t&&t.selftest?t.selftest.result+(t.selftest.code?' ('+t.selftest.code+')':''):null],['Enclosure',t&&t.env?Math.round(t.env.temp_c)+' \u00b0C (rated '+t.env.limit_c+' \u00b0C)':null],['Device log',t&&t.logs?(t.logs.length?t.logs.join(', '):'no errors'):null]];
+ return '<div class="dgl" style="margin-top:0">Reported telemetry</div><table class="tt">'+R.map(([a,b])=>`<tr><td>${a}</td><td>${b==null?'<span class="mut">not reported</span>':b}</td></tr>`).join('')+'</table>'}
+function startScn(i,c,cov){if(srv)send({scenario:{i,cat:c,cov}});else{scnS[i]={cat:c,cov,t:0};if(cov!='none')teleOn[i]=1}log(`Failure scenario started on ${SN[i].n}: ${SFD.TITLE[c]} (${cov} telemetry). The system is not told.`)}
+function stopScn(i){if(!scnS[i])return;if(srv)send({scenario:{i,cat:null}});else scnS[i]=null;log(`${SN[i].n}: scenario ended. The sensor returns to normal and is valid again.`)}
+function rScn(){const i=+$('fs').value,sc=scnS[i],d=dgx[i],r=rlx[i],cs=$('chs');
+ const bt=SFD.CATS.map(c=>`<button class="sbtn${sc&&sc.cat==c?' on':''}" data-c="${c}"${paused?' disabled':''}><b>${SFD.TITLE[c]}</b><small>${SFD.DESC[c]}</small></button>`).join('');if($('scn').dataset.k!=bt){$('scn').dataset.k=bt;$('scn').innerHTML=bt}
+ $('fdt').textContent=SN[i].n+(sc?` \u00b7 ${SFD.TITLE[sc.cat]} running, ${sc.cov} telemetry, ${sc.t} ticks`:' \u00b7 no scenario running');const c=$('fdc');c.textContent={offline:'Offline',invalid:'Invalid',impossible:'Impossible',stuck:'Stuck',degraded:'Degraded',healthy:recov[i]?'Recalibrating':'Healthy'}[stat[i]];c.className='chip '+(stat[i]=='healthy'?(recov[i]?'inf':'ok'):'bad');
+ const h=(d?dgHead(d)+dgDetail(d):'<p class="mut">Healthy: nothing to diagnose. Start a scenario above, or end the running one to see the sensor recover.</p>'),rr=r?(r.status=='ok'?'Reliability '+pc(r.value):r.status=='unavailable'?'Reliability: not measurable while the sensor is unavailable':r.reason):'';
+ const k=h+rr+JSON.stringify(tel[i]);if($('fd').dataset.k!=k){$('fd').dataset.k=k;$('fd').innerHTML=h+(rr?`<div class="dgl">Reliability</div><p>${esc(rr)}</p>`:'');$('ft').innerHTML=telRows(tel[i])+(tel[i]&&tel[i].simulated?'<p class="mut" style="font-size:12px">Telemetry here is simulated by the Failure Lab.</p>':'<p class="mut" style="font-size:12px">This sensor reports no diagnostic telemetry.</p>')}}
+function render(){if(page=='ov')rOv();else if(page=='rec')rRec();else if(page=='lab'){drawLab();rScn()}}
+SN.forEach((s,i)=>{$('cards').insertAdjacentHTML('beforeend',`<div class="card sc" id="sc${i}"><div class="hd"><span class="ib" style="--c:${SC[i]}">${ic(SI[i])}</span><b>${s.n}</b><span class="chip" id="ch${i}"></span></div><div class="wv"><svg class="ch" id="sp${i}" aria-hidden="true"></svg><button class="pzb" id="pz${i}" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></button><span class="pzl" id="pl${i}" hidden>Paused</span></div><div class="val" id="vl${i}"></div><div class="why" id="hm${i}"></div><div class="dg" id="dg${i}" hidden></div><details class="dd" id="dd${i}" hidden><summary>Diagnosis evidence</summary><div class="dgd" id="de${i}"></div></details><div class="rf"><div><small>Reliability</small><b id="rl${i}"></b></div><span class="dl" id="dl${i}"></span></div><div class="rsn" id="rs${i}"></div><div class="seen" id="ls${i}"></div><details><summary>What affects reliability</summary><div class="rfx" id="rf${i}"></div></details><details><summary>Simulate a fault</summary><div class="fb"><button id="f${i}"></button><button id="g${i}"></button><button id="s${i}"></button><button id="x${i}"></button><button id="n${i}"></button></div></details></div>`);$('pz'+i).onclick=()=>pzCard(i);$('f'+i).onclick=()=>toggleFail(i);$('g'+i).onclick=()=>toggleDeg(i);$('s'+i).onclick=()=>toggleStuck(i);$('x'+i).onclick=()=>toggleGlitch(i);$('n'+i).onclick=()=>toggleNaN(i);
+ const b=document.createElement('button');b.textContent=s.n;b.onclick=()=>{sel=i;fx();[...$('chips').children].forEach((x,k)=>x.className=k==i?'sel':'')};b.className=i?'':'sel';$('chips').appendChild(b);$('ls').innerHTML+=`<option value="${i}">${s.n}</option>`});
+ST.forEach((n,k)=>{$('bel').insertAdjacentHTML('beforeend',`<div class="bel"><span>${n}</span><div class="bar"><i id="p${k}"></i></div><span id="pv${k}"></span></div>`);const b=document.createElement('button');b.textContent=n;b.onclick=()=>{setTruth(k);log('True state set to '+n+'.')};$('truth').appendChild(b)});
+$('nav').onclick=e=>{const bt=e.target.closest('button'),p=bt&&bt.dataset.p;if(!p)return;page=p;[...$('nav').children].forEach(b=>b.classList.toggle('act',b.dataset.p==p));['ov','lab','ml','rec','rep'].forEach(x=>$('p-'+x).hidden=x!=p);if(p=='lab'&&!lab)runL();if(p=='rep')rRep();if(p=='ml')rMl();render();if(p=='lab')showLab()};
+function runL(){lab=runLab(+$('ls').value,+$('lp').value,$('lt').value);showLab()}
+function bellFail(){return SN.filter((s,i)=>['offline','invalid','impossible','stuck','degraded'].includes(stat[i])).map(s=>s.n)}
+function bellUpd(){let f=[];try{f=bellFail()}catch(e){}$('bell').classList.toggle('al',f.length>0);if(!$('bpop').hidden)$('bpop').innerHTML='<h6>Failing sensors</h6>'+(f.length?'<ul>'+f.map(n=>'<li>'+n+'</li>').join('')+'</ul>':'<div class="ok">No sensors failing</div>')}
+function bellSet(o){$('bpop').hidden=!o;$('bell').setAttribute('aria-expanded',o);bellUpd()}
+$('bell').onclick=e=>{e.stopPropagation();bellSet($('bpop').hidden)};
+document.addEventListener('click',e=>{if(!$('bpop').hidden&&!e.target.closest('.bw'))bellSet(false)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('bpop').hidden)bellSet(false)});
+setInterval(bellUpd,500);
+SN.forEach((s,i)=>$('fs').insertAdjacentHTML('beforeend',`<option value="${i}">${s.n}</option>`));$('fs').onchange=rScn;$('scn').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b||paused)return;const i=+$('fs').value,c=b.dataset.c;if(scnS[i]&&scnS[i].cat==c)stopScn(i);else startScn(i,c,$('fc').value);render()};$('fclr').onclick=()=>{stopScn(+$('fs').value);render()};$('fall').onclick=()=>{SN.forEach((q,i)=>stopScn(i));render()};
+$('lrun').onclick=runL;$('lsw').onclick=()=>{const j=+$('ls').value,pat=$('lt').value,R=[.1,.3,.5].map(p=>runLab(j,p,pat,400).rows);$('sw').innerHTML='<table><tr><th>Method</th><th>10%</th><th>30%</th><th>50%</th></tr>'+R[0].map((x,k)=>`<tr><td>${x.n}</td>${R.map(r=>'<td>'+r[k].rmse.toFixed(2)+'</td>').join('')}</tr>`).join('')+'</table>'};
+$('mlA').onclick=()=>{mlSet='machine';$('mlA').className='sel';$('mlB').className='';rMl()};$('mlB').onclick=()=>{mlSet='temporal';$('mlB').className='sel';$('mlA').className='';rMl()};$('pzbig').onclick=pzMain;$('demo').onclick=demo;$('reset').onclick=resetAll;
+[['b1','c1'],['b2','c2']].forEach(([b,t])=>$(b).onclick=async()=>{try{await navigator.clipboard.writeText($(t).value);$(b).textContent='Copied'}catch(e){$(t).select();$(b).textContent='Selected: press Ctrl+C'}});
+for(let i=0;i<28;i++){const b=document.createElement("span"),z=22;b.style.cssText=`left:${(Math.random()*96).toFixed(1)}%;width:${z}px;height:${z}px;--o:${(.12+Math.random()*.1).toFixed(2)};--sx:${((Math.random()<.5?-1:1)*(14+Math.random()*30)).toFixed(0)}px;animation-duration:${(28+Math.random()*16).toFixed(1)}s;animation-delay:-${(Math.random()*44).toFixed(1)}s;--t:${(Math.random()*90).toFixed(0)}%`;$("bubbles").appendChild(b)}
+init();setSrc();setInterval(tick,300);connect();addEventListener('resize',render);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+</script></body></html>
